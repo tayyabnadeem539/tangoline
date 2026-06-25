@@ -1,0 +1,3384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tangoline | Next-Gen Games Store</title>
+    <link rel="icon" href="images/tablogo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nerko+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    * {
+        font-family: "Libre Baskerville", serif;
+        font-optical-sizing: auto;
+        font-weight: weight;
+        font-style: normal;
+    }
+    
+    body {
+        min-height: 100vh;
+        background: radial-gradient(circle at top left, rgba(255, 47, 208, 0.24), transparent 10%), radial-gradient(circle at top right, rgba(0, 212, 255, 0.22), transparent 10%), linear-gradient(90deg, #2a0038, #020021, #00233d);
+        color: #fff;
+    }
+    
+    nav {
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        background-color: transparent;
+        backdrop-filter: blur(10px);
+    }
+    
+    .nav-link {
+        white-space: nowrap;
+        color: white;
+        font-weight: 600;
+        transition: 0.5s;
+        font-size: 12px;
+    }
+    
+    .logo {
+        font-size: 30px;
+        color: white;
+        font-weight: 700;
+    }
+    
+    .nav-link:hover {
+        color: darkturquoise;
+    }
+    
+    .shop {
+        font-size: 60px
+    }
+    
+    .btn1 {
+        border-radius: 30px;
+        background-color: rgb(3, 87, 88);
+        font-weight: 700;
+        border-color: rgb(19, 171, 174);
+    }
+    
+    .hero {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.8)), url("images/hero.jpg");
+        height: 90vh;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+    
+    .hero .btn2 {
+        width: 200px;
+    }
+    
+    .hero h1 {
+        font-size: 100px;
+    }
+    
+    .hero span {
+        font-size: 140px;
+    }
+    
+    .brand-btn {
+        background-color: #1a1a1a;
+        border-radius: 30px;
+        border: 1px solid #333;
+        transition: 0.3s;
+    }
+    
+    .brand-btn:hover {
+        background-color: #333;
+        border-color: #d61313;
+    }
+    
+    .gradient-text {
+        background: linear-gradient(90deg, #ff2d78 0%, #a855f7 50%, #00e5ff 100%);
+        background-clip: text;
+        color: transparent;
+    }
+    
+    .hero span {
+        font-size: 80px;
+    }
+    
+    .h {
+        font-weight: 900;
+        font-size: 44px;
+        color: white;
+    }
+    
+    .nm {
+        color: rgb(36, 212, 243);
+    }
+    
+    .card-body {
+        background-color: rgb(16, 7, 41);
+    }
+    
+    .card-title {
+        color: white;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif
+    }
+    
+    .card-text {
+        color: gray;
+        font-size: 12px;
+    }
+    
+    .gradient-text {
+        background: linear-gradient(70deg, #00e5ff, #00ff88);
+        background-clip: text;
+        color: transparent;
+        text-decoration: none;
+    }
+    
+    .card:hover {
+        box-shadow: 1px 1px 20px 12px darkmagenta;
+        transform: scale(1.02);
+    }
+    
+    .card img {
+        height: 350px;
+        transition: 0.4s ease;
+    }
+    
+    .card:hover img {
+        transform: scale(1.1);
+    }
+    
+    .card {
+        background-color: transparent;
+        width: 18rem;
+        height: 600px;
+        border-radius: 20px;
+        transition: 0.4s;
+        border: none;
+        overflow: hidden;
+    }
+    
+    .card h5 {
+        margin-top: 20px;
+        color: white;
+        font-size: 25px;
+    }
+    
+    .card p {
+        color: grey;
+        font-size: 17px;
+    }
+    
+    .card button {
+        border-radius: 20px;
+    }
+    
+    .card .card-body .d-flex.justify-content-between {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        gap: 8px;
+        margin-top: auto;
+    }
+    
+    .card .card-body .d-flex.justify-content-between .rupees {
+        font-size: 30px !important;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    
+    .card .card-body .d-flex.gap-2 {
+        flex-shrink: 0;
+    }
+    
+    .card-body {
+        display: flex;
+        flex-direction: column;
+        height: calc(100% - 350px);
+    }
+    
+    .card-body .card-title {
+        margin-bottom: 6px;
+    }
+    
+    .card-body .card-text {
+        flex: 1;
+        font-size: 15px !important;
+    }
+    
+    .card-body .d-flex.justify-content-between {
+        margin-top: 8px;
+    }
+    
+    .card3 img {
+        border-radius: 50%;
+        height: 300px;
+        width: 300px;
+    }
+    
+    .card3 button {
+        background-color: rgb(35, 45, 231);
+    }
+    
+    .card3 {
+        width: 35rem;
+    }
+    
+    .main-footer {
+        background-color: #0a0e27;
+        overflow-x: hidden;
+    }
+    
+    .main-footer p {
+        color: lightgray;
+        font-size: 15px;
+        cursor: pointer;
+    }
+    
+    .main-footer p:hover {
+        color: #00e5ff;
+    }
+    
+    .email {
+        cursor: pointer;
+        color: #00ff88;
+        text-decoration: underline;
+    }
+    
+    .map-link iframe {
+        width: 100%;
+        max-width: 750px;
+        height: 600px;
+        margin-top: 50px;
+        border-radius: 40px;
+        box-shadow: 0px 1px 16px 6px #00e5ff;
+    }
+    
+    #store-locator {
+        scroll-margin-top: 80px;
+    }
+    
+    .filter-sidebar {
+        background-color: #111;
+        border-radius: 12px;
+        padding: 20px;
+        color: white;
+    }
+    
+    .filter-sidebar h5 {
+        color: white;
+        font-weight: 700;
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+    
+    .filter-sidebar label {
+        color: #ccc;
+        font-size: 15px;
+    }
+    
+    .form-check-input:checked {
+        background-color: darkturquoise;
+        border-color: darkturquoise;
+    }
+    
+    .filter-sidebar .form-select {
+        background-color: #222;
+        color: white;
+        border: 1px solid #444;
+    }
+    
+    .filter-sidebar input[type=range] {
+        accent-color: darkturquoise;
+    }
+    
+    .row.g-4>div {
+        display: flex;
+    }
+    
+    .brand-badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 20px;
+        z-index: 1;
+    }
+    
+    .badge-ea {
+        background-color: #555;
+        color: white;
+    }
+    
+    .badge-ubisoft {
+        background-color: darkturquoise;
+        color: black;
+    }
+    
+    .badge-sony {
+        background-color: #007bff;
+        color: white;
+    }
+    
+    .badge-microsoft {
+        background-color: #28a745;
+        color: white;
+    }
+    
+    .badge-nintendo {
+        background-color: #dc3545;
+        color: white;
+    }
+    
+    .view-btn {
+        background-color: darkturquoise;
+        color: black;
+        font-weight: 700;
+        border: none;
+        border-radius: 20px;
+        padding: 6px 18px;
+        font-size: 14px;
+    }
+    
+    .view-btn:hover {
+        background-color: #00b8d4;
+    }
+    
+    .compare-check label {
+        color: #aaa;
+        font-size: 14px;
+    }
+    
+    .vgames {
+        width: 20rem;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    .hero2 {
+        background-color: black;
+        height: 12vh;
+    }
+    
+    .marquee-bar {
+        background: #0d0a14;
+        overflow: hidden;
+        padding: 14px 0;
+        white-space: nowrap;
+    }
+    
+    .marquee-content {
+        display: inline-flex;
+        animation: scroll-left 20s linear infinite;
+    }
+    
+    .marquee-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 60px;
+        text-align: center;
+        font-family: sans-serif;
+    }
+    
+    .marquee-item h3 {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+    
+    .marquee-item p {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: #9a93a8;
+    }
+    
+    .color1 h3 {
+        color: #c084fc;
+    }
+    
+    .color2 h3 {
+        color: #ffffff;
+    }
+    
+    .color3 h3 {
+        color: #67e8f9;
+    }
+    
+    .color4 h3 {
+        color: #f472b6;
+    }
+    
+    .icon-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 20px;
+        border: none;
+        background: #1a1a2e;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+    
+    .icon-btn-gradient {
+        background: linear-gradient(135deg, #ff2d78, #a855f7, #00e5ff);
+    }
+    
+    .icon-btn:hover {
+        transform: scale(1.1);
+    }
+    
+    .brand-tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(20, 20, 20, 0.85);
+        color: white;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 8px;
+        letter-spacing: 1px;
+    }
+    
+    .rating-tag {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: rgba(20, 20, 20, 0.85);
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .rating-tag i {
+        color: darkturquoise;
+    }
+    
+    body {
+        background-color: #12071f;
+        color: #ffffff;
+    }
+    
+    section {
+        padding: 40px 0;
+    }
+    
+    h1 {
+        color: #ffffff;
+    }
+    
+    h3 {
+        color: #ffffff;
+    }
+    
+    h5 {
+        color: #ffffff;
+    }
+    
+    p {
+        color: #cccccc;
+    }
+    
+    label {
+        color: #cccccc;
+    }
+    
+    span {
+        color: #cccccc;
+    }
+    
+    .text-uppercase {
+        color: #00ccff;
+        margin-bottom: 4px;
+    }
+    
+    .card-form {
+        background-color: #1a0d2e;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    
+    .form-control {
+        background-color: #0d0d1a;
+        border: 1px solid #3a1a5e;
+        color: #ffffff;
+    }
+    
+    .form-control:focus {
+        background-color: #0d0d1a;
+        color: #ffffff;
+        border-color: #7b2fbe;
+        box-shadow: none;
+    }
+    
+    .bi {
+        color: #ff44aa;
+        background-color: #1a0030;
+        border: 1px solid #ff44aa;
+        border-radius: 50%;
+        padding: 6px;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(to right, #ff00cc, #00ccff);
+        border: none;
+    }
+    
+    .msg-form {
+        height: 750px;
+    }
+    
+    .map-form {
+        height: 400px;
+    }
+    
+    .heading {
+        font-size: 65px;
+        font-weight: 700;
+        font-style: italic;
+    }
+    
+     :root {
+        --bg-page: #0d0b14;
+        --bg-card: #12101c;
+        --bg-row-alt: #16132a22;
+        --border: #2a2540;
+        --text-main: #e2dff0;
+        --text-muted: #7b7495;
+        --text-label: #5e5a78;
+        --accent-cyan: #00e5ff;
+        --accent-win: #4ade80;
+        --accent-lose: #f87171;
+        --dropdown-bg: #1a1729;
+        --dropdown-border: #2e2a4a;
+    }
+    
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+    
+    .selector-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .selector-label {
+        font-size: 0.7rem;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: .45rem;
+    }
+    
+    .custom-select-wrap {
+        position: relative;
+    }
+    
+    .custom-select-wrap select {
+        appearance: none;
+        width: 100%;
+        background: var(--dropdown-bg);
+        border: 1px solid var(--dropdown-border);
+        border-radius: 8px;
+        color: var(--text-main);
+        padding: .65rem 2.5rem .65rem 1rem;
+        font-size: .88rem;
+        cursor: pointer;
+        outline: none;
+        transition: border-color .2s;
+    }
+    
+    .custom-select-wrap select:focus {
+        border-color: var(--accent-cyan);
+        box-shadow: 0 0 0 2px #00e5ff22;
+    }
+    
+    .custom-select-wrap::after {
+        content: "▾";
+        position: absolute;
+        right: .9rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        pointer-events: none;
+        font-size: .8rem;
+    }
+    
+    .compare-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    
+    .compare-header {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        border-bottom: 1px solid var(--border);
+    }
+    
+    .col-spec-head {
+        padding: 1rem 1.25rem;
+        font-size: .65rem;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--text-label);
+        border-right: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+    }
+    
+    .col-product-head {
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: .9rem;
+    }
+    
+    .col-product-head:first-of-type {
+        border-right: 1px solid var(--border);
+    }
+    
+    .prod-thumb {
+        width: 52px;
+        height: 52px;
+        border-radius: 10px;
+        object-fit: cover;
+        flex-shrink: 0;
+        background: #1e1b2e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        overflow: hidden;
+    }
+    
+    .prod-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+    
+    .prod-name {
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--text-main);
+        line-height: 1.3;
+    }
+    
+    .prod-brand {
+        font-size: .75rem;
+        color: var(--text-muted);
+        margin-top: .1rem;
+    }
+    
+    .compare-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        border-bottom: 1px solid var(--border);
+        transition: background .15s;
+    }
+    
+    .compare-row:last-child {
+        border-bottom: none;
+    }
+    
+    .compare-row:hover {
+        background: rgba(255, 255, 255, .025);
+    }
+    
+    .col-spec {
+        padding: 1rem 1.25rem;
+        font-size: .78rem;
+        color: var(--text-label);
+        border-right: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+    }
+    
+    .col-val {
+        padding: 1rem 1.5rem;
+        font-size: .88rem;
+        color: var(--text-main);
+        display: flex;
+        align-items: center;
+    }
+    
+    .col-val:first-of-type {
+        border-right: 1px solid var(--border);
+    }
+    
+    .verdict-win {
+        color: var(--accent-win);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: .4rem;
+    }
+    
+    .verdict-lose {
+        color: var(--text-muted);
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: .4rem;
+    }
+    
+    .verdict-icon {
+        font-size: .9rem;
+        line-height: 1;
+    }
+    
+    .edit-btn {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        background: var(--dropdown-bg);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        padding: .45rem 1rem;
+        border-radius: 8px;
+        font-size: .78rem;
+        cursor: pointer;
+        transition: all .2s;
+    }
+    
+    .edit-btn:hover {
+        border-color: var(--accent-cyan);
+        color: var(--accent-cyan);
+    }
+    
+    .thumb-game {
+        background: linear-gradient(135deg, #6a0dad, #ff69b4, #00bfff);
+    }
+    
+    .thumb-console {
+        background: #1a1729;
+    }
+    
+    .cart-toast {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        background: #ffffff;
+        color: #111111;
+        padding: 14px 22px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 500;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        transform: translateX(120%);
+        opacity: 0;
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+        z-index: 9999;
+        pointer-events: none;
+    }
+    
+    .cart-toast.show {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    
+    .cart-drawer-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.72);
+        backdrop-filter: blur(5px);
+        z-index: 9997;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.35s ease;
+    }
+    
+    .cart-drawer-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .cart-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(430px, 100%);
+        height: 100vh;
+        background: linear-gradient(180deg, #12071f, #070313);
+        border-left: 1px solid rgba(0, 229, 255, 0.25);
+        box-shadow: -20px 0 60px rgba(255, 45, 149, 0.18);
+        z-index: 9998;
+        transform: translateX(105%);
+        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        display: flex;
+        flex-direction: column;
+        color: #fff;
+    }
+    
+    .cart-drawer.show {
+        transform: translateX(0);
+    }
+    
+    .cart-drawer-header {
+        padding: 22px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+    }
+    
+    .cart-drawer-label {
+        color: #00e5ff;
+        font-size: 12px;
+        letter-spacing: 3px;
+        font-weight: 800;
+        margin-bottom: 4px;
+    }
+    
+    .cart-drawer-header h2 {
+        font-size: 28px;
+        font-weight: 900;
+        margin: 0;
+        background: linear-gradient(90deg, #ff2d95, #00e5ff);
+        background-clip: text;
+        color: transparent;
+    }
+    
+    .cart-drawer-close {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: #120a28;
+        color: #fff;
+        font-size: 24px;
+        line-height: 1;
+        cursor: pointer;
+    }
+    
+    .cart-drawer-items {
+        flex: 1;
+        overflow-y: auto;
+        padding: 18px;
+    }
+    
+    .cart-empty {
+        height: 100%;
+        min-height: 280px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #aaa;
+        font-size: 15px;
+    }
+    
+    .cart-item {
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 16px;
+        padding: 14px;
+        margin-bottom: 12px;
+    }
+    
+    .cart-item-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+    }
+    
+    .cart-item-title {
+        color: #fff;
+        font-weight: 800;
+        font-size: 15px;
+        margin-bottom: 4px;
+    }
+    
+    .cart-item-price {
+        color: #9a93a8;
+        font-size: 13px;
+    }
+    
+    .cart-remove {
+        background: none;
+        border: none;
+        color: #ff5aa5;
+        font-size: 13px;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+    
+    .cart-item-bottom {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    
+    .qty-control {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    
+    .qty-control button {
+        width: 32px;
+        height: 32px;
+        border: none;
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        cursor: pointer;
+        font-size: 18px;
+    }
+    
+    .qty-control span {
+        width: 38px;
+        text-align: center;
+        color: #fff;
+        font-weight: 800;
+    }
+    
+    .cart-line-total {
+        color: #00e5ff;
+        font-weight: 900;
+    }
+    
+    .cart-drawer-footer {
+        padding: 18px;
+        background: rgba(0, 0, 0, 0.32);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .cart-summary-line {
+        display: flex;
+        justify-content: space-between;
+        color: #bdb8cc;
+        margin-bottom: 9px;
+        font-size: 14px;
+    }
+    
+    .cart-summary-line strong {
+        color: #fff;
+    }
+    
+    .cart-summary-total {
+        padding-top: 12px;
+        margin-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 18px;
+    }
+    
+    .cart-summary-total strong {
+        background: linear-gradient(90deg, #ff2d95, #00e5ff);
+        background-clip: text;
+        color: transparent;
+        font-size: 24px;
+    }
+    
+    .cart-checkout-btn,
+    .cart-clear-btn {
+        width: 100%;
+        border: none;
+        border-radius: 14px;
+        padding: 13px;
+        font-weight: 900;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    
+    .cart-checkout-btn {
+        background: linear-gradient(90deg, #ff2d95, #00e5ff);
+        color: white;
+    }
+    
+    .cart-clear-btn {
+        background: #05011d;
+        color: #ff8ebd;
+        border: 1px solid rgba(255, 142, 189, 0.35);
+    }
+    
+    @media (max-width: 520px) {
+        .cart-drawer {
+            width: 100%;
+        }
+    }
+    
+    .toast-icon {
+        width: 22px;
+        height: 22px;
+        background: #111111;
+        color: #ffffff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        flex-shrink: 0;
+    }
+    
+    .toast-text {
+        white-space: nowrap;
+    }
+    
+    .cart-badge {
+        position: absolute;
+        top: -6px;
+        right: -8px;
+        background: #ff2d95;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        min-width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 4px;
+    }
+    
+    .search-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(4px);
+        z-index: 9998;
+        justify-content: center;
+        align-items: flex-start;
+        padding-top: 270px;
+    }
+    
+    .search-overlay.show {
+        display: flex;
+    }
+    
+    .search-box {
+        position: relative;
+        background: #1a0d2e;
+        border: 1px solid #3a1a5e;
+        border-radius: 14px;
+        width: 90%;
+        max-width: 570px;
+        padding: 30px 35px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+    
+    .search-icon {
+        color: #888;
+        font-size: 16px;
+    }
+    
+    .search-box input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #fff;
+        font-size: 16px;
+        border-bottom: 1px solid #3a1a5e;
+        padding-bottom: 18px;
+    }
+    
+    .search-box input::placeholder {
+        color: #777;
+    }
+    
+    .search-close {
+        position: absolute;
+        top: 14px;
+        right: 16px;
+        background: none;
+        border: none;
+        color: #aaa;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    
+    .search-close:hover {
+        color: #fff;
+    }
+    
+    .open-btn {
+        padding: 12px 20px;
+        border: none;
+        background: linear-gradient(90deg, #ff4fd8, #7c4dff);
+        color: white;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+    
+    .modal-content {
+        background: transparent;
+        border: none;
+    }
+    
+    .specs-popup-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.72);
+        backdrop-filter: blur(5px);
+        z-index: 10050;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s ease;
+    }
+    
+    .specs-popup-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .specs-popup {
+        position: fixed;
+        inset: 0;
+        z-index: 10051;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: 0.3s ease;
+    }
+    
+    .specs-popup.show {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+    
+    .specs-popup-window {
+        width: min(620px, 100%);
+        max-height: 85vh;
+        overflow: hidden;
+        border-radius: 22px;
+        background: #f7f0c8;
+        color: #1b1530;
+        border: 2px solid #e5d98f;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), 0 0 35px rgba(0, 229, 255, 0.25);
+        font-family: "Courier New", monospace;
+        transform: scale(0.92) translateY(20px);
+        transition: 0.3s ease;
+    }
+    
+    .specs-popup.show .specs-popup-window {
+        transform: scale(1) translateY(0);
+    }
+    
+    .specs-popup-header {
+        background: #efe39d;
+        color: #1b1530;
+        padding: 16px 18px;
+        font-weight: 900;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #d6c874;
+    }
+    
+    .specs-popup-header p {
+        margin: 0 0 4px;
+        font-size: 11px;
+        color: #7c245d;
+        letter-spacing: 3px;
+        font-weight: 900;
+    }
+    
+    .specs-popup-header h3 {
+        margin: 0;
+        color: #1b1530;
+        font-size: 24px;
+        font-weight: 900;
+    }
+    
+    .specs-popup-header button {
+        border: none;
+        background: #1b1530;
+        color: #fff;
+        border-radius: 10px;
+        width: 34px;
+        height: 34px;
+        cursor: pointer;
+        line-height: 1;
+        font-size: 22px;
+        position: relative;
+        z-index: 10060;
+    }
+    
+    .specs-popup-body {
+        padding: 18px 20px;
+        max-height: 65vh;
+        overflow-y: auto;
+        background-image: repeating-linear-gradient( to bottom, #f7f0c8 0px, #f7f0c8 31px, rgba(20, 20, 20, 0.12) 32px);
+    }
+    
+    .spec-row {
+        display: grid;
+        grid-template-columns: 145px 1fr;
+        gap: 12px;
+        font-size: 15px;
+        line-height: 32px;
+    }
+    
+    .spec-row strong {
+        color: #7c245d;
+    }
+    
+    .spec-extra-note {
+        margin-top: 14px;
+        padding: 12px;
+        border-radius: 12px;
+        background: rgba(124, 36, 93, 0.09);
+        border: 1px dashed rgba(124, 36, 93, 0.35);
+        color: #1b1530;
+        font-size: 14px;
+    }
+    
+    @media (max-width: 640px) {
+        .specs-popup-window {
+            max-height: 90vh;
+        }
+        .spec-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+            margin-bottom: 8px;
+            line-height: 22px;
+        }
+        .specs-popup-header h3 {
+            font-size: 19px;
+        }
+    }
+    
+    .spec-row {
+        display: grid;
+        grid-template-columns: 130px 1fr;
+        gap: 12px;
+        font-size: 14px;
+        line-height: 28px;
+    }
+    
+    .spec-row strong {
+        color: #7c245d;
+    }
+    
+    @media (max-width: 640px) {
+        .spec-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+            margin-bottom: 8px;
+            line-height: 22px;
+        }
+    }
+    
+    .game-card {
+        display: flex;
+        width: 100%;
+        min-height: 75vh;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+    }
+    
+    .left {
+        flex: 1.2;
+        background: url('images/game-2.jpg') center/cover no-repeat;
+        position: relative;
+    }
+    
+    .left::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.85));
+    }
+    
+    .right {
+        flex: 1;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: linear-gradient(135deg, #0f1220, #0a0d16);
+    }
+    
+    .tags {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    
+    .tag {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        color: #aaa;
+    }
+    
+    .title {
+        font-size: 42px;
+        font-weight: 800;
+        margin-top: 10px;
+    }
+    
+    .desc {
+        color: #9aa3b2;
+        font-size: 13px;
+        margin-top: 10px;
+    }
+    
+    .features h3 {
+        font-size: 14px;
+        margin: 15px 0 10px;
+        color: #ccc;
+    }
+    
+    .features ul {
+        list-style: none;
+        padding: 0;
+    }
+    
+    .features li {
+        font-size: 20px;
+        margin: 6px 0;
+        color: #b8c0d0;
+    }
+    
+    .features li::before {
+        content: "✓";
+        color: #4df0a6;
+        margin-right: 8px;
+    }
+    
+    .price {
+        font-size: 36px;
+        color: #ff4fd8;
+        font-weight: 800;
+        margin-top: 20px;
+    }
+    
+    .card a {
+        font-size: 40px;
+        font-weight: 800;
+        margin-top: 20px;
+        background: linear-gradient(90deg, #ff2d78 0%, #a855f7 50%, #00e5ff 100%);
+        background-clip: text;
+        color: transparent;
+    }
+    
+    .buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+    
+    button.action {
+        flex: 1;
+        border: none;
+        padding: 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+    
+    .buy {
+        background: linear-gradient(90deg, #ff4fd8, #7c4dff);
+        color: white;
+    }
+    
+    .cart {
+        color: white;
+    }
+    
+    .spec {
+        background: transparent;
+        border: 1px solid #333;
+        color: white;
+    }
+    
+    .footer-note {
+        font-size: 11px;
+        color: #666;
+        margin-top: 10px;
+    }
+    
+    @media (max-width: 992px) {
+        .game-card {
+            flex-direction: column;
+            min-height: auto;
+        }
+        .left {
+            height: 300px;
+        }
+        .right {
+            padding: 20px;
+        }
+        .title {
+            font-size: 28px;
+        }
+    }
+    
+    @media (max-width: 640px) {
+        .selector-row {
+            grid-template-columns: 1fr;
+        }
+        .col-spec,
+        .col-spec-head {
+            display: none;
+        }
+        .compare-header {
+            grid-template-columns: 1fr 1fr;
+        }
+        .compare-row {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+    
+    @keyframes scroll-left {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+    
+    @media (max-width: 1376px) {
+        .map-link iframe {
+            width: 600px;
+            height: 600px;
+        }
+    }
+    
+    @media (max-width: 925px) {
+        .map-link iframe {
+            width: 100%;
+            height: 400px;
+        }
+        .card {
+            width: 100%;
+            max-width: 100%;
+            margin-left: 0;
+        }
+    }
+    
+    @media (max-width: 450px) {
+        .map-link iframe {
+            width: 100%;
+            height: 250px;
+        }
+        .container-fluid {
+            overflow-x: hidden;
+        }
+        body {
+            overflow-x: hidden;
+        }
+        .card {
+            width: 100%;
+            max-width: 100%;
+            margin-left: 0;
+        }
+        .row.nm>div,
+        .row.nm {
+            margin-left: 0 !important;
+        }
+        .row.nm>div {
+            padding-left: 12px;
+            padding-right: 12px;
+            margin-bottom: 20px;
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+        .row.nm {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .hero {
+            height: 60vh;
+        }
+        .hero h1 {
+            font-size: 50px;
+        }
+        .hero span {
+            font-size: 50px;
+        }
+    }
+    
+    .auth-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(4px);
+        z-index: 9998;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .auth-overlay.show {
+        display: flex;
+    }
+    
+    .auth-box,
+    .auth-box * {
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    
+    .auth-box {
+        width: 380px;
+        max-width: 90%;
+        background: #120a28;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 255, 255, .2);
+        position: relative;
+    }
+    
+    .auth-box .auth-close {
+        position: absolute;
+        top: 15px;
+        right: 18px;
+        font-size: 22px;
+        color: #aaa;
+        cursor: pointer;
+    }
+    
+    .auth-box h1 {
+        color: #ff32c8;
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+    
+    .auth-box p {
+        color: #aaa;
+        margin-bottom: 22px;
+        font-size: 14px;
+    }
+    
+    .auth-tabs {
+        display: flex;
+        background: #24174d;
+        border-radius: 30px;
+        overflow: hidden;
+        margin-bottom: 22px;
+    }
+    
+    .auth-tabs button {
+        width: 50%;
+        padding: 12px;
+        border: none;
+        background: none;
+        color: #bbb;
+        font-size: 15px;
+        cursor: pointer;
+        transition: .3s;
+    }
+    
+    .auth-tabs button.active {
+        background: #09001f;
+        color: #fff;
+    }
+    
+    .auth-input-box {
+        margin-bottom: 16px;
+    }
+    
+    .auth-input-box label {
+        display: block;
+        margin-bottom: 8px;
+        color: #fff;
+        font-size: 14px;
+    }
+    
+    .auth-input-box input {
+        width: 100%;
+        padding: 12px;
+        background: transparent;
+        border: 1px solid #444;
+        border-radius: 10px;
+        color: white;
+        font-size: 14px;
+        outline: none;
+    }
+    
+    .auth-input-box input:focus {
+        border-color: #ff32c8;
+    }
+    
+    .auth-btn {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 8px;
+        background: linear-gradient(90deg, #ff27b7, #00d4ff);
+        color: #111;
+        font-weight: bold;
+        transition: .3s;
+    }
+    
+    .auth-btn:hover {
+        transform: scale(1.02);
+    }
+    
+    #authNameBox {
+        display: none;
+    }
+    
+    .user-greet {
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .logout-link {
+        font-size: 13px;
+        text-decoration: underline;
+        opacity: 0.85;
+    }
+    
+    .logout-link:hover {
+        color: darkturquoise;
+    }
+</style>
+
+<body>
+    <div id="cartToast" class="cart-toast">
+        <span class="toast-icon">✓</span>
+        <span id="toastMessage" class="toast-text">Item added to cart</span>
+    </div>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand logo gradient-text" href="#"><img src="images/logo.png" width="180px" alt=""></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" aria-current="page" href="#">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" aria-current="page" href="#brand">BRANDS</a></li>
+                    <li class="nav-item"><a class="nav-link" aria-current="page" href="#game">VIDEO GAMES</a></li>
+                    <li class="nav-item"><a class="nav-link" aria-current="page" href="#console">GAME CONSOLES</a></li>
+                    <li class="nav-item"><a class="nav-link" aria-current="page" href="#compare">COMPARE</a></li>
+                    <li class="nav-item"><a class="nav-link" aria-current="page" href="#location">CONTACT US</a></li>
+                </ul>
+                <i class="fa-solid fa-magnifying-glass text-white fs-4 search" style="cursor: pointer;" onclick="openSearch()"></i>
+                <a href="#" onclick="openCartDrawer(event)">
+                    <span style="position: relative; display: inline-block;">
+        <i class="fa-solid fa-cart-shopping text-white fs-5 ms-3"></i>
+        <span class="cart-badge">0</span>
+                    </span>
+                </a>
+                <div class="sign ms-lg-4">
+                    <a href="#" id="signInTrigger" class="text-decoration-none text-white" onclick="openAuth(event)">
+                        <i class="fa-solid fa-user"></i> sign in
+                    </a>
+                    <span id="userGreet" class="text-white user-greet" style="display:none;">
+                        <i class="fa-solid fa-user"></i>
+                        <span id="userGreetName">Hi! User</span>
+                    <a href="#" class="text-white logout-link" onclick="logoutUser(event)">Logout</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="searchModal" class="search-overlay">
+        <div class="search-box" style="flex-direction: column; align-items: stretch; gap: 0;">
+            <div style="display:flex; align-items:center; gap:14px;">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search games, consoles, brands..." autocomplete="off" oninput="handleSearch(this.value)">
+                <button class="search-close" onclick="closeSearch()" style="position:static; font-size:20px; color:#aaa; background:none; border:none; cursor:pointer;">✕</button>
+            </div>
+            <div id="searchResults" style="margin-top: 12px; display:none; flex-direction:column; gap:8px; max-height:320px; overflow-y:auto;"></div>
+        </div>
+    </div>
+
+    <div id="authOverlay" class="auth-overlay">
+        <div class="auth-box">
+            <div class="auth-close" onclick="closeAuth()">&times;</div>
+            <h1>Enter the Arena</h1>
+            <p>Access your library, orders &amp; downloads.</p>
+            <div class="auth-tabs">
+                <button type="button" id="authLoginBtn" class="active" onclick="switchAuthTab('login')">Login</button>
+                <button type="button" id="authSignupBtn" onclick="switchAuthTab('signup')">Sign Up</button>
+            </div>
+            <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                <div class="auth-input-box" id="authNameBox">
+                    <label>Full Name</label>
+                    <input type="text" id="authName" placeholder="Enter your name">
+                </div>
+                <div class="auth-input-box">
+                    <label>Email</label>
+                    <input type="email" id="authEmail" placeholder="Enter your email">
+                </div>
+                <div class="auth-input-box">
+                    <label>Password</label>
+                    <input type="password" id="authPassword" placeholder="Enter your password">
+                </div>
+                <button type="submit" class="auth-btn" id="authSubmitBtn">Sign In</button>
+            </form>
+        </div>
+    </div>
+    <div id="cartDrawerOverlay" class="cart-drawer-overlay" onclick="closeCartDrawer()"></div>
+    <aside id="cartDrawer" class="cart-drawer">
+        <div class="cart-drawer-header">
+            <div>
+                <p class="cart-drawer-label">TANGOLINE</p>
+                <h2>Your Cart</h2>
+            </div>
+            <button class="cart-drawer-close" onclick="closeCartDrawer()">×</button>
+        </div>
+        <div id="cartDrawerItems" class="cart-drawer-items"></div>
+        <div class="cart-drawer-footer">
+            <div class="cart-summary-line">
+                <span>Items</span>
+                <strong id="drawerItemsCount">0</strong>
+            </div>
+            <div class="cart-summary-line">
+                <span>Subtotal</span>
+                <strong id="drawerSubtotal">$0.00</strong>
+            </div>
+            <div class="cart-summary-line">
+                <span>Tax (8%)</span>
+                <strong id="drawerTax">$0.00</strong>
+            </div>
+            <div class="cart-summary-line cart-summary-total">
+                <span>Total</span>
+                <strong id="drawerTotal">$0.00</strong>
+            </div>
+            <button class="cart-checkout-btn" onclick="goToCheckout()">Checkout</button>
+            <button class="cart-clear-btn" onclick="clearCart()">Clear Cart</button>
+        </div>
+    </aside>
+
+    <div class="container-fluid hero">
+        <button type="button" class="btn btn1 text-info ms-lg-5 ms-4 mt-5">New season drop · 2026</button>
+        <h1 class="text-white fw-bolder ms-lg-5 ms-4 mt-3">Play <span class="fw-bolder mt-3 gradient-text">Beyond</span><br>the ordinary</h1>
+        <p class="text-secondary ms-lg-5 ms-4 fs-5 mt-3">Tangoline brings you the latest consoles, blockbuster titles and elite <br> gear — all in one neon-lit arena.</p>
+        <a href="#game" class="btn btn2 btn-info text-black ms-lg-5 ms-4 mt-4 p-2 fw-bold">Shop Now</a>
+        <a href="#brand" class="btn btn2 fw-bold btn-outline-secondary p-2 ms-lg-5 ms-4 mt-4">Explore Brand</a>
+    </div>
+
+    <div class="marquee-bar">
+        <div class="marquee-content">
+            <div class="marquee-item color1">
+                <h3>Flash Sale Live</h3>
+                <p>Up to 40% off select titles</p>
+            </div>
+            <div class="marquee-item color2">
+                <h3>New Arrivals</h3>
+                <p>Latest consoles in stock</p>
+            </div>
+            <div class="marquee-item color3">
+                <h3>Free Shipping</h3>
+                <p>On orders over $50</p>
+            </div>
+            <div class="marquee-item color4">
+                <h3>Limited Drops</h3>
+                <p>Grab exclusive bundles now</p>
+            </div>
+            <div class="marquee-item color1">
+                <h3>Flash Sale Live</h3>
+                <p>Up to 40% off select titles</p>
+            </div>
+            <div class="marquee-item color2">
+                <h3>New Arrivals</h3>
+                <p>Latest consoles in stock</p>
+            </div>
+            <div class="marquee-item color3">
+                <h3>Free Shipping</h3>
+                <p>On orders over $50</p>
+            </div>
+            <div class="marquee-item color4">
+                <h3>Limited Drops</h3>
+                <p>Grab exclusive bundles now</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid mt-5 mb-5">
+        <p class="gradient-text ms-lg-5 text-decoration-underline">FEATURED DROPS</p>
+        <h2 class="text-white fw-bolder ms-5 heading" id="game">Trending this week</h2>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row nm gap-lg-5 mt-5">
+            <div class="col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/game-1.jpg" class="card-img-top" alt="...">
+                    <span class="brand-tag">TANGOLINE</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.8</span>
+                    <div class="card-body">
+                        <h5 class="card-title">Neon Shadows</h5>
+                        <p class="card-text">Open-world cyberpunk RPG set in the neon-drenched megacity of Neo-Kyoto.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$59.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('Neon Shadows')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('Neon Shadows')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart col-lg-2 ms-lg-5 gap-5">
+                <div class="card">
+                    <img src="images/game-2.jpg" class="card-img-top" alt="...">
+                    <span class="brand-tag">SONY</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.9</span>
+                    <div class="card-body">
+                        <h5 class="card-title">Aegis of Dragons</h5>
+                        <p class="card-text">An epic fantasy adventure across realms of dragons and ancient magic.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$69.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('Aegis of Dragons')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('Aegis of Dragons')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart col-lg-2 ms-lg-5 gap-5">
+                <div class="card h4">
+                    <img src="images/game-3.jpg" class="card-img-top" alt="...">
+                    <span class="brand-tag">MICROSOFT</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.6</span>
+                    <div class="card-body">
+                        <h5 class="card-title">Velocity Zero</h5>
+                        <p class="card-text">Adrenaline-fueled neon street racing with hyper-realistic physics. The Futuristic Style Gaming With Next Gen Games</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$54.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('Velocity Zero')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('Velocity Zero')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart col-lg-2 gap-5 ms-lg-5">
+                <div class="card">
+                    <img src="images/game-4.jpg" class="card-img-top" alt="...">
+                    <span class="brand-tag">TANGOLINE</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.7</span>
+                    <div class="card-body">
+                        <h5 class="card-title">Operation Blackout</h5>
+                        <p class="card-text">Tactical shooter with realistic squad-based gameplay and dynamic missions.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$59.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('Operation Blackout')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('Operation Blackout')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid mt-5">
+        <h2 class="text-white fw-bolder mt-5 ms-5 heading" id="brand">Browse by brand</h2>
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+            <button type="button" class="btn p-2 px-4 fw-bold text-white brand-btn">ALL</button>
+            <button type="button" class="btn p-2 px-4 fw-bold text-white brand-btn">SONY</button>
+            <button type="button" class="btn p-2 px-4 fw-bold text-white brand-btn">MICROSOFT</button>
+            <button type="button" class="btn p-2 px-4 fw-bold text-white brand-btn">NINTENDO</button>
+            <button type="button" class="btn p-2 px-4 fw-bold text-white brand-btn">EA</button>
+            <button type="button" class="btn p-2 px-4 fw-bold text-white brand-btn">UBISOFT</button>
+        </div>
+    </div>
+
+    <div class="container-fluid mt-5 mb-3">
+        <p class="gradient-text ms-lg-5 text-decoration-underline">VIDEO GAMES</p>
+        <h2 class="text-white fw-bolder ms-5 heading">Latest releases</h2>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row nm gap-lg-5 mt-4 ms-lg-2">
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/game-1.jpg" class="card-img-top" alt="...">
+                    <span class="brand-tag">TANGOLINE</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.8</span>
+                    <div class="card-body">
+                        <h5 class="card-title">Neon Shadows</h5>
+                        <p class="card-text">Open-world cyberpunk RPG set in the neon-drenched megacity of Neo-Kyoto.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$59.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('Neon Shadows')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('Neon Shadows')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/game-2.jpg" class="card-img-top" alt="...">
+                    <span class="brand-tag">SONY</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.9</span>
+                    <div class="card-body">
+                        <h5 class="card-title">Aegis of Dragons</h5>
+                        <p class="card-text">An epic fantasy adventure across realms of dragons and ancient magic.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$69.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('Aegis of Dragons')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('Aegis of Dragons')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/game-3.jpg" class="card-img-top" alt="...">
+                    <span class="brand-tag">MICROSOFT</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.6</span>
+                    <div class="card-body">
+                        <h5 class="card-title">Velocity Zero</h5>
+                        <p class="card-text">Adrenaline-fueled neon street racing with hyper-realistic physics.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$54.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('Velocity Zero')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('Velocity Zero')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/game-4.jpg" class="card-img-top" alt="...">
+                    <span class="brand-tag">TANGOLINE</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.7</span>
+                    <div class="card-body">
+                        <h5 class="card-title">Operation Blackout</h5>
+                        <p class="card-text">Tactical shooter with realistic squad-based gameplay and dynamic missions.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$59.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('Operation Blackout')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('Operation Blackout')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row nm gap-lg-5 mt-5 ms-lg-2">
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/fc24.jpg" class="card-img-top" alt="FIFA 24">
+                    <span class="brand-tag">EA</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.5</span>
+                    <div class="card-body">
+                        <h5 class="card-title">FIFA 24</h5>
+                        <p class="card-text">The world's most popular football simulation game.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$59.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('FIFA 24')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('FIFA 24')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/creed.jfif" class="card-img-top" alt="Assassin's Creed">
+                    <span class="brand-tag">UBISOFT</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.4</span>
+                    <div class="card-body">
+                        <h5 class="card-title">Assassin's Creed Mirage</h5>
+                        <p class="card-text">Return to the roots of the Assassin's Creed series.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$49.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('Assassins Creed Mirage')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('Assassins Creed Mirage')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/lastofus2.jpg" class="card-img-top" alt="Last of Us">
+                    <span class="brand-tag">SONY</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.9</span>
+                    <div class="card-body">
+                        <h5 class="card-title">The Last of Us Part II</h5>
+                        <p class="card-text">Enhanced edition of the critically acclaimed survival action game.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$49.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('The Last of Us Part II')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('The Last of Us Part II')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/Halo Infinite.jpg" class="card-img-top" alt="Halo Infinite">
+                    <span class="brand-tag">MICROSOFT</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.5</span>
+                    <div class="card-body">
+                        <h5 class="card-title">Halo Infinite</h5>
+                        <p class="card-text">Master Chief returns in the latest Halo adventure.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$39.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('Halo Infinite')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('Halo Infinite')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row nm gap-lg-5 mt-5 ms-lg-2">
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/zelda.jpg" class="card-img-top" alt="Zelda">
+                    <span class="brand-tag">NINTENDO</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.9</span>
+                    <div class="card-body">
+                        <h5 class="card-title">The Legend of Zelda: Tears of the Kingdom</h5>
+                        <p class="card-text">Epic sequel to Breath of the Wild.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$69.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('The Legend of Zelda Tears of the Kingdom')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('The Legend of Zelda: Tears of the Kingdom')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/fc25.jpg" class="card-img-top" alt="EA Sports FC 25">
+                    <span class="brand-tag">EA</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.6</span>
+                    <div class="card-body">
+                        <h5 class="card-title">EA Sports FC 25</h5>
+                        <p class="card-text">Next evolution of football gaming.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$59.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('EA Sports FC 25')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('EA Sports FC 25')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/farcry6.jpg" class="card-img-top" alt="Far Cry 6">
+                    <span class="brand-tag">UBISOFT</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.3</span>
+                    <div class="card-body">
+                        <h5 class="card-title">Far Cry 6</h5>
+                        <p class="card-text">Fight against a dictator in a tropical paradise gone wrong.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$39.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('Far Cry 6')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('Far Cry 6')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid mt-5 mb-3">
+        <p class="gradient-text ms-lg-5 text-decoration-underline" id="console">GAME CONSOLES</p>
+        <h2 class="text-white fw-bolder ms-5 heading">Next-gen hardware</h2>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row nm gap-lg-5 mt-4 ms-lg-2">
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/console-1.jpg" class="card-img-top" alt="...">
+                    <span class="brand-tag">TANGOLINE</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.8</span>
+                    <div class="card-body">
+                        <h5 class="card-title">Tangoline X Console</h5>
+                        <p class="card-text">Flagship 8K-ready console with neural-accelerated graphics engine.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$599.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('Tangoline X Console')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('Tangoline X Console')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/console-2.jpg" class="card-img-top" alt="...">
+                    <span class="brand-tag">SONY</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.9</span>
+                    <div class="card-body">
+                        <h5 class="card-title">PlayStation 5 Pro</h5>
+                        <p class="card-text">Sony's most powerful console with advanced ray tracing and PSSR upscaling.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$699.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('PlayStation 5 Pro')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('PlayStation 5 Pro')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/console-1.jpg" class="card-img-top" alt="...">
+                    <span class="brand-tag">MICROSOFT</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.7</span>
+                    <div class="card-body">
+                        <h5 class="card-title">Xbox Series X Ultra</h5>
+                        <p class="card-text">12 teraflops of raw graphics power and Quick Resume across games.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$649.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('Xbox Series X Ultra')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('Xbox Series X Ultra')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/console-3.jpg" class="card-img-top" alt="...">
+                    <span class="brand-tag">NINTENDO</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.8</span>
+                    <div class="card-body">
+                        <h5 class="card-title">Nintendo Switch 2</h5>
+                        <p class="card-text">The next-generation hybrid console — play anywhere, anytime.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$449.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('Nintendo Switch 2')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('Nintendo Switch 2')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row nm gap-lg-5 mt-5 ms-lg-2">
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/Playstation 5 Slim Digital.jfif" class="card-img-top" alt="...">
+                    <span class="brand-tag">SONY</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.9</span>
+                    <div class="card-body">
+                        <h5 class="card-title">PlayStation 5</h5>
+                        <p class="card-text">Next-gen gaming console with ultra-high speed SSD.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$499.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('PlayStation 5')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('PlayStation 5')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/xbox final.jfif" class="card-img-top" alt="...">
+                    <span class="brand-tag">MICROSOFT</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.7</span>
+                    <div class="card-body">
+                        <h5 class="card-title">Xbox Series X</h5>
+                        <p class="card-text">Most powerful Xbox ever with 12 teraflops of power.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$499.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('Xbox Series X')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('Xbox Series X')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cart col-lg-2 ms-lg-5">
+                <div class="card">
+                    <img src="images/led.jpg" class="card-img-top" alt="...">
+                    <span class="brand-tag">NINTENDO</span>
+                    <span class="rating-tag"><i class="fa-solid fa-star"></i> 4.6</span>
+                    <div class="card-body">
+                        <h5 class="card-title">Nintendo Switch OLED</h5>
+                        <p class="card-text">Hybrid console with vibrant 7-inch OLED screen.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a class="rupees gradient-text fs-3" href="">$349.99</a>
+                            <div class="d-flex gap-2">
+                                <button class="icon-btn open-btn" onclick="openGameModal('Nintendo Switch OLED')" data-bs-toggle="modal" data-bs-target="#gameModal"><i class="fa-solid fa-eye"></i></button>
+                                <button class="icon-btn icon-btn-gradient" onclick="addToCart('Nintendo Switch OLED')"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <div class="container mt-5 mb-5">
+        <p class="gradient-text text-decoration-underline" id="compare">COMPARE</p>
+        <h2 class="text-white fw-bolder heading">Find your perfect match</h2>
+    </div>
+    <div style="max-width:1300px; margin:0 auto;">
+        <div class="selector-row">
+            <div>
+                <div class="selector-label">Product A</div>
+                <div class="custom-select-wrap">
+                    <select id="selectA" onchange="updateProduct('A', this.value)">
+                        <option value="neonShadows">Neon Shadows – Tangoline</option>
+                        <option value="aegisDragons">Aegis of Dragons – Sony</option>
+                        <option value="velocityZero">Velocity Zero – Microsoft</option>
+                        <option value="operationBlackout">Operation Blackout – Tangoline</option>
+                        <option value="tangolineConsole">Tangoline X Console – Tangoline</option>
+                        <option value="ps5pro">PlayStation 5 Pro – Sony</option>
+                        <option value="xboxUltra">Xbox Series X Ultra – Microsoft</option>
+                        <option value="switch2">Nintendo Switch 2 – Nintendo</option>
+                        <option value="ps5">PlayStation 5 – Sony</option>
+                        <option value="xboxSeriesX">Xbox Series X – Microsoft</option>
+                        <option value="switchOled">Nintendo Switch OLED – Nintendo</option>
+                        <option value="fifa24">FIFA 24 – EA</option>
+                        <option value="assassins">Assassin's Creed Mirage – Ubisoft</option>
+                        <option value="lastofus">The Last of Us Part II – Sony</option>
+                        <option value="halo">Halo Infinite – Microsoft</option>
+                        <option value="zelda">Zelda: Tears of the Kingdom – Nintendo</option>
+                        <option value="fc25">EA Sports FC 25 – EA</option>
+                        <option value="farcry6">Far Cry 6 – Ubisoft</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <div class="selector-label">Product B</div>
+                <div class="custom-select-wrap">
+                    <select id="selectB" onchange="updateProduct('B', this.value)">
+                        <option value="tangolineConsole" selected>Tangoline X Console – Tangoline</option>
+                        <option value="neonShadows">Neon Shadows – Tangoline</option>
+                        <option value="aegisDragons">Aegis of Dragons – Sony</option>
+                        <option value="velocityZero">Velocity Zero – Microsoft</option>
+                        <option value="operationBlackout">Operation Blackout – Tangoline</option>
+                        <option value="ps5pro">PlayStation 5 Pro – Sony</option>
+                        <option value="xboxUltra">Xbox Series X Ultra – Microsoft</option>
+                        <option value="switch2">Nintendo Switch 2 – Nintendo</option>
+                        <option value="ps5">PlayStation 5 – Sony</option>
+                        <option value="xboxSeriesX">Xbox Series X – Microsoft</option>
+                        <option value="switchOled">Nintendo Switch OLED – Nintendo</option>
+                        <option value="fifa24">FIFA 24 – EA</option>
+                        <option value="assassins">Assassin's Creed Mirage – Ubisoft</option>
+                        <option value="lastofus">The Last of Us Part II – Sony</option>
+                        <option value="halo">Halo Infinite – Microsoft</option>
+                        <option value="zelda">Zelda: Tears of the Kingdom – Nintendo</option>
+                        <option value="fc25">EA Sports FC 25 – EA</option>
+                        <option value="farcry6">Far Cry 6 – Ubisoft</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="compare-card">
+            <div class="compare-header">
+                <div class="col-spec-head">Spec</div>
+                <div class="col-product-head" id="headA">
+                    <div class="prod-thumb thumb-game" id="thumbA">
+                        <img src="images/game-1.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
+                    </div>
+                    <div>
+                        <div class="prod-name" id="nameA">Neon Shadows</div>
+                        <div class="prod-brand" id="brandLabelA">Tangoline</div>
+                    </div>
+                </div>
+                <div class="col-product-head" id="headB">
+                    <div class="prod-thumb thumb-console" id="thumbB">
+                        <img src="images/console-1.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
+                    </div>
+                    <div>
+                        <div class="prod-name" id="nameB">Tangoline X Console</div>
+                        <div class="prod-brand" id="brandLabelB">Tangoline</div>
+                    </div>
+                </div>
+            </div>
+            <div class="compare-row">
+                <div class="col-spec">Brand</div>
+                <div class="col-val" id="brandA">Tangoline</div>
+                <div class="col-val" id="brandB">Tangoline</div>
+            </div>
+            <div class="compare-row">
+                <div class="col-spec">Category</div>
+                <div class="col-val" id="catA">Game</div>
+                <div class="col-val" id="catB">Console</div>
+            </div>
+            <div class="compare-row">
+                <div class="col-spec">Price</div>
+                <div class="col-val" id="priceA">$59.99</div>
+                <div class="col-val" id="priceB">$599.99</div>
+            </div>
+            <div class="compare-row">
+                <div class="col-spec">Rating</div>
+                <div class="col-val" id="ratingA">4.8 / 5</div>
+                <div class="col-val" id="ratingB">4.9 / 5</div>
+            </div>
+            <div class="compare-row">
+                <div class="col-spec">Release</div>
+                <div class="col-val" id="releaseA">2025</div>
+                <div class="col-val" id="releaseB">2025</div>
+            </div>
+            <div class="compare-row">
+                <div class="col-spec">Platform</div>
+                <div class="col-val" id="platformA">PS5, Xbox, PC</div>
+                <div class="col-val" id="platformB">Tangoline OS</div>
+            </div>
+            <div class="compare-row">
+                <div class="col-spec">Genre</div>
+                <div class="col-val" id="genreA">RPG</div>
+                <div class="col-val" id="genreB">—</div>
+            </div>
+            <div class="compare-row">
+                <div class="col-spec">Key Feature</div>
+                <div class="col-val" id="featA">Open world + hacking</div>
+                <div class="col-val" id="featB">8K / Neural GPU</div>
+            </div>
+            <div class="compare-row">
+                <div class="col-spec">Verdict</div>
+                <div class="col-val" id="verdictA"><span class="verdict-lose"><span class="verdict-icon">✕</span> Runner-up</span>
+                </div>
+                <div class="col-val" id="verdictB"><span class="verdict-win"><span class="verdict-icon">✓</span> Top pick</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-5">
+        <p class="gradient-text text-decoration-underline">CONTACT</p>
+        <h2 class="text-white fw-bolder heading" id="location">Get in touch</h2>
+    </div>
+    <section>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-5 mt-sm-5">
+                    <div class="card-form p-4 mb-3">
+                        <h5>Tangoline Inc.</h5>
+                        <p class="d-flex align-items-start gap-2"><i class="bi bi-geo-alt-fill mt-1"></i><span>plot sc12, al hafiz paride, Five star, Block L, Karachi, Pakistan</span></p>
+                        <p class="d-flex align-items-center gap-2"><i class="bi bi-envelope-fill"></i><span>tangoline@gmail.com</span></p>
+                        <p class="d-flex align-items-center gap-2"><i class="bi bi-telephone-fill"></i><span>+92 3219929061</span></p>
+                    </div>
+                    <div class="card-form mt-5 p-0">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d57884.77234878908!2d66.98085272167968!3d24.93894120000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33ff25555b827%3A0x76af59c0e01a5869!2sDEVILIAN&#39;Z%20PRIME%20HUB!5e0!3m2!1sen!2s!4v1781449410172!5m2!1sen!2s"
+                            width="100%" height="470" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+                <div class="col-md-7 mt-5">
+                    <div class="card-form msg-form p-4">
+                        <h3>Send us a message</h3>
+                        <div class="row mt-2">
+                            <div class="col-md-6 mb-3"><label>Name</label><input type="text" id="contactName" class="form-control" required></div>
+                            <div class="col-md-6 mb-3"><label>Email</label><input type="email" id="contactEmail" class="form-control" required></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 mb-3"><label>Contact Number</label><input type="number" id="contactPhone" class="form-control required"></div>
+                        </div>
+                        <label>Message</label>
+                        <textarea class="form-control" id="contactMessage" rows="5" required></textarea>
+                        <button class="btn btn-primary mt-3 w-100" onclick="sendContactForm()">Send Message</button>
+                        <h4 class="text-white mt-3 text-center">
+                            <script src="https://cdn.lordicon.com/lordicon.js"></script>
+                            <lord-icon src="https://cdn.lordicon.com/gdowkrjt.json" trigger="loop" delay="250" stroke="bold" state="in-reveal" colors="primary:#911710,secondary:#ffffff,tertiary:#911710,quaternary:#f24c00" style="width:40px;height:30px"></lord-icon>Store Hours</h4>
+                        <div class="d-flex flex-row mt-4">
+                            <p class="text-secondary ">Monday - Friday</p>
+                            <p class="text-white ms-lg-5">10:00 AM - 9:00 PM</p>
+                        </div>
+                        <div class="d-flex flex-row">
+                            <p class="text-secondary">Wednesday - Friday</p>
+                            <p class="text-white ms-lg-5">9:00 AM - 10:00 PM</p>
+                        </div>
+                        <div class="d-flex flex-row">
+                            <p class="text-secondary ">Saturday - Sunday</p>
+                            <p class="text-white ms-lg-5">11:00 AM - 7:00 PM</p>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn p-2 btn-primary"><i class="fa-solid fa-location-arrow text-white"></i> <a href="https://maps.app.goo.gl/frNc9jJAWycAR6869" class="text-decoration-none text-white"> Get directions</a></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container-fluid main-footer" style="overflow: hidden;">
+        <div class="row mt-5 mx-0">
+            <div class="col-lg-3 ms-lg-5">
+                <h5 class="mt-5 gradient-text fw-bolder fs-4">TANGOLINE INC.</h5>
+                <p class="mt-3">Block L, Karachi, Pakistan</p>
+                <p>plot sc12, al hafiz paride, Five star</p>
+                <p>Pakistan</p>
+                <a class="email">tangoline@gmail.com</a>
+                <p class="mt-3">Phone +92 3219929061</p>
+            </div>
+            <div class="col-lg-1"></div>
+            <div class="col-lg-3">
+                <h4 class="mt-5 text-white fw-bolder">QUICK LINKS</h4>
+                <p class="mt-3">Home</p>
+                <p>Games & Consoles</p>
+                <p>Brands</p>
+                <p>Store Locator</p>
+                <p>Compare</p>
+                <p>Contact Us</p>
+            </div>
+            <div class="col-lg-1"></div>
+            <div class="col-lg-3">
+                <h4 class="mt-5 text-white fw-bolder">CONNECT WITH US</h4>
+                <a href="" class="text-decoration-none">
+                    <lord-icon src="https://cdn.lordicon.com/gnqwqcgx.json" trigger="loop" delay="250" style="width:50px;height:50px"></lord-icon>
+                </a>
+                <a href="" class="text-decoration-none">
+                    <lord-icon src="https://cdn.lordicon.com/jchehboq.json" trigger="loop" delay="250" state="hover-fly" style="width:50px;height:50px"></lord-icon>
+                </a>
+                <a href="" class="text-decoration-none">
+                    <lord-icon src="https://cdn.lordicon.com/dbugezxr.json" trigger="loop" delay="250" state="hover-rotate" style="width:50px;height:50px"></lord-icon>
+                </a>
+                <a href="" class="text-decoration-none">
+                    <lord-icon src="https://cdn.lordicon.com/xpnmrymp.json" trigger="loop" delay="250" state="hover-draw" style="width:50px;height:50px"></lord-icon>
+                </a>
+            </div>
+            <div class="container mt-5 align-items-center">
+                <hr class="link-secondary">
+                <p class="mb-5 text-center">© 2026 Tangoline Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="gameModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-body p-0">
+                    <div class="game-card">
+                        <div class="left" id="modalImg"></div>
+                        <div class="right">
+                            <div>
+                                <div class="tags" id="modalTags"></div>
+                                <div class="title text-white" id="modalTitle"></div>
+                                <div class="desc" id="modalDesc"></div>
+                                <div class="features">
+                                    <h3>KEY FEATURES</h3>
+                                    <ul id="modalFeatures"></ul>
+                                </div>
+                                <div class="price" id="modalPrice"></div>
+                            </div>
+                            <div>
+                                <div class="buttons">
+                                    <button class="action buy" onclick="buyNow()">Buy</button>
+                                    <button class="action cart" onclick="addCart()">Add to Cart</button>
+                                    <button class="action spec" onclick="specSheet()">Specs</button>
+                                </div>
+                                <div class="footer-note">Digital Deluxe Edition • Instant Download</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="specsPopupOverlay" class="specs-popup-overlay" onclick="closeSpecsNotepad()"></div>
+    <div id="specsPopup" class="specs-popup">
+        <div class="specs-popup-window">
+            <div class="specs-popup-header">
+                <div>
+                    <p>SPEC SHEET</p>
+                    <h3 id="specsNotepadTitle">Game Specs</h3>
+                </div>
+                <button type="button" onclick="closeSpecsNotepad()">×</button>
+            </div>
+            <div class="specs-popup-body" id="specsNotepadBody"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <script>
+        const gameData = {
+            "Neon Shadows": {
+                img: "images/game-1.jpg",
+                tags: ["Tangoline", "Game", "Cyberpunk RPG"],
+                title: "Neon Shadows",
+                desc: "Open-world cyberpunk RPG set in the neon-drenched megacity of Neo-Kyoto. Hack, fight, and survive in a dystopian future where corporations rule.",
+                features: ["Massive open world", "Deep hacking mechanics", "60+ hour story", "Multiplayer co-op", "Photo mode"],
+                price: "$59.99",
+                brand: "Tangoline",
+                category: "Game",
+                rating: "4.8 / 5",
+                release: "2025",
+                platform: "PS5, Xbox Series X, PC",
+                genre: "Cyberpunk RPG",
+                keyFeat: "Open world + hacking"
+            },
+            "Aegis of Dragons": {
+                img: "images/game-2.jpg",
+                tags: ["Sony", "Game", "Action RPG"],
+                title: "Aegis of Dragons",
+                desc: "An epic fantasy adventure across realms of dragons and ancient magic. Command mighty beasts and shape the fate of an entire kingdom.",
+                features: ["Epic fantasy world", "100+ hour campaign", "Dynamic weather", "Mounted combat", "Photo mode"],
+                price: "$69.99",
+                brand: "Sony",
+                category: "Game",
+                rating: "4.9 / 5",
+                release: "2025",
+                platform: "PS5, PC",
+                genre: "Action RPG",
+                keyFeat: "Dragon mounted combat"
+            },
+            "Velocity Zero": {
+                img: "images/game-3.jpg",
+                tags: ["Microsoft", "Game", "Racing"],
+                title: "Velocity Zero",
+                desc: "Adrenaline-fueled neon street racing with hyper-realistic physics. Customize your ride and dominate futuristic circuits across 30+ cities.",
+                features: ["30+ race tracks", "200+ cars to unlock", "Online tournaments", "VR support", "Dynamic weather"],
+                price: "$54.99",
+                brand: "Microsoft",
+                category: "Game",
+                rating: "4.6 / 5",
+                release: "2025",
+                platform: "Xbox, PC",
+                genre: "Racing",
+                keyFeat: "200+ cars + VR"
+            },
+            "Operation Blackout": {
+                img: "images/game-4.jpg",
+                tags: ["Tangoline", "Game", "Tactical Shooter"],
+                title: "Operation Blackout",
+                desc: "Tactical shooter with realistic squad-based gameplay and dynamic missions. Plan every move — one mistake can cost the entire operation.",
+                features: ["Squad-based tactics", "50+ missions", "Realistic ballistics", "Online ranked mode", "Custom loadouts"],
+                price: "$59.99",
+                brand: "Tangoline",
+                category: "Game",
+                rating: "4.7 / 5",
+                release: "2025",
+                platform: "PS5, Xbox, PC",
+                genre: "Tactical Shooter",
+                keyFeat: "Squad tactics"
+            },
+            "Tangoline X Console": {
+                img: "images/console-1.jpg",
+                tags: ["Tangoline", "Console", "8K Gaming"],
+                title: "Tangoline X Console",
+                desc: "Flagship 8K-ready console with neural-accelerated graphics engine. Experience gaming like never before with near-zero load times.",
+                features: ["8K / 120fps support", "Neural GPU engine", "2TB NVMe SSD", "Wi-Fi 7 built-in", "Backwards compatible"],
+                price: "$599.99",
+                brand: "Tangoline",
+                category: "Console",
+                rating: "4.8 / 5",
+                release: "2025",
+                platform: "Tangoline OS",
+                genre: "—",
+                keyFeat: "8K / Neural GPU"
+            },
+            "PlayStation 5 Pro": {
+                img: "images/console-2.jpg",
+                tags: ["Sony", "Console", "4K Gaming"],
+                title: "PlayStation 5 Pro",
+                desc: "Sony's most powerful console with advanced ray tracing and PSSR upscaling. The ultimate PlayStation experience for hardcore gamers.",
+                features: ["PSSR upscaling", "Advanced ray tracing", "DualSense haptics", "PS5 library access", "4K Blu-ray"],
+                price: "$699.99",
+                brand: "Sony",
+                category: "Console",
+                rating: "4.9 / 5",
+                release: "2024",
+                platform: "PlayStation OS",
+                genre: "—",
+                keyFeat: "PSSR + Ray Tracing"
+            },
+            "Xbox Series X Ultra": {
+                img: "images/console-1.jpg",
+                tags: ["Microsoft", "Console", "4K Gaming"],
+                title: "Xbox Series X Ultra",
+                desc: "12 teraflops of raw graphics power with Quick Resume across multiple games. The most powerful Xbox ever built, period.",
+                features: ["12 teraflops GPU", "Quick Resume", "Xbox Game Pass", "1TB custom SSD", "120fps support"],
+                price: "$649.99",
+                brand: "Microsoft",
+                category: "Console",
+                rating: "4.7 / 5",
+                release: "2025",
+                platform: "Xbox OS",
+                genre: "—",
+                keyFeat: "Quick Resume"
+            },
+            "Nintendo Switch 2": {
+                img: "images/console-3.jpg",
+                tags: ["Nintendo", "Console", "Hybrid"],
+                title: "Nintendo Switch 2",
+                desc: "The next-generation hybrid console — play anywhere, anytime. Seamlessly switch between TV, tabletop, and handheld modes in seconds.",
+                features: ["Hybrid TV/handheld", "4K docked mode", "New Joy-Con mouse", "GameChat built-in", "Switch 1 compatible"],
+                price: "$449.99",
+                brand: "Nintendo",
+                category: "Console",
+                rating: "4.8 / 5",
+                release: "2025",
+                platform: "Nintendo OS",
+                genre: "—",
+                keyFeat: "Hybrid play anywhere"
+            },
+            "PlayStation 5": {
+                img: "images/Playstation 5 Slim Digital.jfif",
+                tags: ["Sony", "Console", "Next-Gen"],
+                title: "PlayStation 5",
+                desc: "Next-gen gaming console with ultra-high speed SSD that eliminates load times. The DualSense controller redefines immersion with haptic feedback.",
+                features: ["Ultra-fast SSD", "DualSense haptics", "3D audio", "Ray tracing", "4K 120fps"],
+                price: "$499.99",
+                brand: "Sony",
+                category: "Console",
+                rating: "4.9 / 5",
+                release: "2020",
+                platform: "PlayStation OS",
+                genre: "—",
+                keyFeat: "DualSense haptics"
+            },
+            "Xbox Series X": {
+                img: "images/xbox final.jfif",
+                tags: ["Microsoft", "Console", "4K Gaming"],
+                title: "Xbox Series X",
+                desc: "Most powerful Xbox ever with 12 teraflops of power. Enjoy thousands of games across four generations with backward compatibility.",
+                features: ["12 teraflops GPU", "Backward compatible", "Game Pass Ultimate", "4K 60fps", "DirectX 12 Ultimate"],
+                price: "$499.99",
+                brand: "Microsoft",
+                category: "Console",
+                rating: "4.7 / 5",
+                release: "2020",
+                platform: "Xbox OS",
+                genre: "—",
+                keyFeat: "Backward compatible"
+            },
+            "Nintendo Switch OLED": {
+                img: "images/led.jpg",
+                tags: ["Nintendo", "Console", "Hybrid"],
+                title: "Nintendo Switch OLED",
+                desc: "Hybrid console with vibrant 7-inch OLED screen for stunning colours and deep contrast. Perfect for gaming on the go or at home.",
+                features: ["7-inch OLED screen", "Enhanced audio", "64GB storage", "Wide adjustable stand", "LAN port included"],
+                price: "$349.99",
+                brand: "Nintendo",
+                category: "Console",
+                rating: "4.6 / 5",
+                release: "2021",
+                platform: "Nintendo OS",
+                genre: "—",
+                keyFeat: "7-inch OLED screen"
+            },
+            "FIFA 24": {
+                img: "images/fc24.jpg",
+                tags: ["EA Sports", "Game", "Football"],
+                title: "FIFA 24",
+                desc: "The world's most popular football simulation game powered by HyperMotionV technology. Feel every tackle, sprint, and goal like never before.",
+                features: ["HyperMotionV tech", "Ultimate Team mode", "Career mode", "Women's football", "Volta football"],
+                price: "$59.99",
+                brand: "EA Sports",
+                category: "Game",
+                rating: "4.5 / 5",
+                release: "2023",
+                platform: "PS5, Xbox, PC",
+                genre: "Sports / Football",
+                keyFeat: "HyperMotionV tech"
+            },
+            "Assassins Creed Mirage": {
+                img: "images/creed.jfif",
+                tags: ["Ubisoft", "Game", "Action Adventure"],
+                title: "Assassin's Creed Mirage",
+                desc: "Return to the roots of the Assassin's Creed series in 9th century Baghdad. Master the art of assassination with a focused, narrative-driven experience.",
+                features: ["9th century Baghdad", "Classic parkour", "Stealth focus", "40+ hour story", "Historical accuracy"],
+                price: "$49.99",
+                brand: "Ubisoft",
+                category: "Game",
+                rating: "4.4 / 5",
+                release: "2023",
+                platform: "PS5, Xbox, PC",
+                genre: "Action Adventure",
+                keyFeat: "Classic stealth parkour"
+            },
+            "The Last of Us Part II": {
+                img: "images/lastofus2.jpg",
+                tags: ["Sony", "Game", "Survival Action"],
+                title: "The Last of Us Part II",
+                desc: "Enhanced edition of the critically acclaimed survival action game. A brutal, emotional journey through a post-apocalyptic world — one of gaming's greatest stories.",
+                features: ["Remastered 4K visuals", "No Return roguelike", "Guitar free play", "Cinematic story", "Accessibility options"],
+                price: "$49.99",
+                brand: "Sony",
+                category: "Game",
+                rating: "4.9 / 5",
+                release: "2020",
+                platform: "PS5, PS4",
+                genre: "Survival Action",
+                keyFeat: "Award-winning story"
+            },
+            "Halo Infinite": {
+                img: "images/Halo Infinite.jpg",
+                tags: ["Microsoft", "Game", "FPS"],
+                title: "Halo Infinite",
+                desc: "Master Chief returns in the most expansive Halo adventure ever. Explore a massive open world on Zeta Halo with the legendary grappleshot tool.",
+                features: ["Open world campaign", "Grappleshot ability", "Free multiplayer", "Co-op support", "Forge mode"],
+                price: "$39.99",
+                brand: "Microsoft",
+                category: "Game",
+                rating: "4.5 / 5",
+                release: "2021",
+                platform: "Xbox, PC",
+                genre: "FPS",
+                keyFeat: "Free multiplayer + Forge"
+            },
+            "The Legend of Zelda Tears of the Kingdom": {
+                img: "images/zelda.jpg",
+                tags: ["Nintendo", "Game", "Action Adventure"],
+                title: "Zelda: Tears of the Kingdom",
+                desc: "Epic sequel to Breath of the Wild. Build machines, explore sky islands, and dive into the depths of Hyrule in this boundless adventure.",
+                features: ["Ultrahand building", "Sky islands to explore", "100+ hours content", "Fuse weapon system", "Stunning open world"],
+                price: "$69.99",
+                brand: "Nintendo",
+                category: "Game",
+                rating: "4.9 / 5",
+                release: "2023",
+                platform: "Nintendo Switch",
+                genre: "Action Adventure",
+                keyFeat: "Ultrahand + sky islands"
+            },
+            "EA Sports FC 25": {
+                img: "images/fc25.jpg",
+                tags: ["EA Sports", "Game", "Football"],
+                title: "EA Sports FC 25",
+                desc: "Next evolution of football gaming with FC IQ intelligence system. Every player now thinks and moves like their real-world counterpart.",
+                features: ["FC IQ system", "Rush 5v5 mode", "Ultimate Team", "Women's leagues", "Career mode"],
+                price: "$59.99",
+                brand: "EA Sports",
+                category: "Game",
+                rating: "4.6 / 5",
+                release: "2024",
+                platform: "PS5, Xbox, PC",
+                genre: "Sports / Football",
+                keyFeat: "FC IQ intelligence"
+            },
+            "Far Cry 6": {
+                img: "images/farcry6.jpg",
+                tags: ["Ubisoft", "Game", "Open World FPS"],
+                title: "Far Cry 6",
+                desc: "Fight against a dictator in the tropical paradise of Yara gone wrong. Join the revolution as Dani Rojas in the most ambitious Far Cry yet.",
+                features: ["Huge open world", "Guerrilla weapons", "Amigos (animal companions)", "Co-op multiplayer", "Vehicle combat"],
+                price: "$39.99",
+                brand: "Ubisoft",
+                category: "Game",
+                rating: "4.3 / 5",
+                release: "2021",
+                platform: "PS5, Xbox, PC",
+                genre: "Open World FPS",
+                keyFeat: "Guerrilla + animal companions"
+            }
+        };
+
+        const compareMap = {
+            neonShadows: "Neon Shadows",
+            aegisDragons: "Aegis of Dragons",
+            velocityZero: "Velocity Zero",
+            operationBlackout: "Operation Blackout",
+            tangolineConsole: "Tangoline X Console",
+            ps5pro: "PlayStation 5 Pro",
+            xboxUltra: "Xbox Series X Ultra",
+            switch2: "Nintendo Switch 2",
+            ps5: "PlayStation 5",
+            xboxSeriesX: "Xbox Series X",
+            switchOled: "Nintendo Switch OLED",
+            fifa24: "FIFA 24",
+            assassins: "Assassins Creed Mirage",
+            lastofus: "The Last of Us Part II",
+            halo: "Halo Infinite",
+            zelda: "The Legend of Zelda Tears of the Kingdom",
+            fc25: "EA Sports FC 25",
+            farcry6: "Far Cry 6"
+        };
+
+        let currentGame = "";
+
+        function openGameModal(gameName) {
+            const d = gameData[gameName];
+            if (!d) return;
+            document.getElementById("modalImg").style.backgroundImage = `url('${d.img}')`;
+            document.getElementById("modalTitle").textContent = d.title;
+            document.getElementById("modalDesc").textContent = d.desc;
+            document.getElementById("modalPrice").textContent = d.price;
+            document.getElementById("modalTags").innerHTML = d.tags.map(t => `<div class="tag">${t}</div>`).join("");
+            document.getElementById("modalFeatures").innerHTML = d.features.map(f => `<li>${f}</li>`).join("");
+            currentGame = gameName;
+            closeSpecsNotepad();
+        }
+
+        function closeSpecsNotepad() {
+            const overlay = document.getElementById("specsPopupOverlay");
+            const popup = document.getElementById("specsPopup");
+            if (overlay) overlay.classList.remove("show");
+            if (popup) popup.classList.remove("show");
+        }
+
+        function buyNow() {
+            if (currentGame) addToCart(currentGame);
+        }
+
+        function addCart() {
+            if (currentGame) addToCart(currentGame);
+        }
+
+        function specSheet() {
+            if (!currentGame || !gameData[currentGame]) return;
+            const d = gameData[currentGame];
+            document.getElementById("specsNotepadTitle").textContent = `${d.title} Specs`;
+            document.getElementById("specsNotepadBody").innerHTML = `
+        <div class="spec-row"><strong>Title</strong><span>${d.title}</span></div>
+        <div class="spec-row"><strong>Brand</strong><span>${d.brand}</span></div>
+        <div class="spec-row"><strong>Category</strong><span>${d.category}</span></div>
+        <div class="spec-row"><strong>Price</strong><span>${d.price}</span></div>
+        <div class="spec-row"><strong>Rating</strong><span>${d.rating}</span></div>
+        <div class="spec-row"><strong>Release</strong><span>${d.release}</span></div>
+        <div class="spec-row"><strong>Platform</strong><span>${d.platform}</span></div>
+        <div class="spec-row"><strong>Genre</strong><span>${d.genre}</span></div>
+        <div class="spec-row"><strong>Key Feature</strong><span>${d.keyFeat}</span></div>
+        <div class="spec-extra-note">${d.desc}</div>
+    `;
+            document.getElementById("specsPopupOverlay").classList.add("show");
+            document.getElementById("specsPopup").classList.add("show");
+        }
+
+        function updateProduct(side, key) {
+            const name = compareMap[key];
+            const p = gameData[name];
+            if (!p) return;
+            document.getElementById("name" + side).textContent = p.title;
+            document.getElementById("brandLabel" + side).textContent = p.brand;
+            document.getElementById("brand" + side).textContent = p.brand;
+            document.getElementById("cat" + side).textContent = p.category;
+            document.getElementById("price" + side).textContent = p.price;
+            document.getElementById("rating" + side).textContent = p.rating;
+            document.getElementById("release" + side).textContent = p.release;
+            document.getElementById("platform" + side).textContent = p.platform;
+            document.getElementById("genre" + side).textContent = p.genre;
+            document.getElementById("feat" + side).textContent = p.keyFeat;
+            document.getElementById("thumb" + side).innerHTML = `<img src="${p.img}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">`;
+
+            const priceA = parseFloat(document.getElementById("priceA").textContent.replace("$", ""));
+            const priceB = parseFloat(document.getElementById("priceB").textContent.replace("$", ""));
+            if (priceA >= priceB) {
+                document.getElementById("verdictA").innerHTML = `<span class="verdict-win"><span class="verdict-icon">✓</span> Top pick</span>`;
+                document.getElementById("verdictB").innerHTML = `<span class="verdict-lose"><span class="verdict-icon">✕</span> Runner-up</span>`;
+            } else {
+                document.getElementById("verdictA").innerHTML = `<span class="verdict-lose"><span class="verdict-icon">✕</span> Runner-up</span>`;
+                document.getElementById("verdictB").innerHTML = `<span class="verdict-win"><span class="verdict-icon">✓</span> Top pick</span>`;
+            }
+        }
+
+        const CART_STORAGE_KEY = "tangoline-cart";
+        let cart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY)) || [];
+
+        function saveCart() {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        }
+
+        function money(value) {
+            return "$" + Number(value || 0).toFixed(2);
+        }
+
+        function getProductPrice(productName) {
+            if (gameData[productName] && gameData[productName].price) {
+                return parseFloat(gameData[productName].price.replace("$", ""));
+            }
+            const product = Object.values(gameData).find(item => item.title === productName);
+            if (product && product.price) {
+                return parseFloat(product.price.replace("$", ""));
+            }
+            return 49.99;
+        }
+
+        function addToCart(productName) {
+            const price = getProductPrice(productName);
+            const existingItem = cart.find(item => item.name === productName);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: productName,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            saveCart();
+            updateCartUI();
+            showCartToast(`${productName} added to cart`);
+        }
+
+        function showCartToast(text) {
+            const toast = document.getElementById("cartToast");
+            const message = document.getElementById("toastMessage");
+            if (!toast || !message) return;
+            message.textContent = text;
+            toast.classList.add("show");
+            clearTimeout(toast._hideTimer);
+            toast._hideTimer = setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2500);
+        }
+
+        function getCartCount() {
+            return cart.reduce((total, item) => total + item.quantity, 0);
+        }
+
+        function getSubtotal() {
+            return cart.reduce((total, item) => total + item.price * item.quantity, 0);
+        }
+
+        function updateCartUI() {
+            const count = getCartCount();
+            const subtotal = getSubtotal();
+            const tax = subtotal * 0.08;
+            const total = subtotal + tax;
+            document.querySelectorAll(".cart-badge").forEach(badge => {
+                badge.textContent = count;
+            });
+            const itemsContainer = document.getElementById("cartDrawerItems");
+            if (itemsContainer) {
+                if (cart.length === 0) {
+                    itemsContainer.innerHTML = `
+                <div class="cart-empty">
+                    <div>
+                        <h4>Your cart is empty</h4>
+                        <p>Add games or consoles to start checkout.</p>
+                    </div>
+                </div>`;
+                } else {
+                    itemsContainer.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-top">
+                        <div>
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">${money(item.price)} each</div>
+                        </div>
+                        <button class="cart-remove" onclick="removeCartItem('${escapeCartName(item.name)}')">Remove</button>
+                    </div>
+                    <div class="cart-item-bottom">
+                        <div class="qty-control">
+                            <button onclick="changeCartQty('${escapeCartName(item.name)}', -1)">−</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="changeCartQty('${escapeCartName(item.name)}', 1)">+</button>
+                        </div>
+                        <div class="cart-line-total">${money(item.price * item.quantity)}</div>
+                    </div>
+                </div>`).join("");
+                }
+            }
+            const drawerItemsCount = document.getElementById("drawerItemsCount");
+            const drawerSubtotal = document.getElementById("drawerSubtotal");
+            const drawerTax = document.getElementById("drawerTax");
+            const drawerTotal = document.getElementById("drawerTotal");
+            if (drawerItemsCount) drawerItemsCount.textContent = count;
+            if (drawerSubtotal) drawerSubtotal.textContent = money(subtotal);
+            if (drawerTax) drawerTax.textContent = money(tax);
+            if (drawerTotal) drawerTotal.textContent = money(total);
+        }
+
+        function escapeCartName(name) {
+            return String(name).replace(/'/g, "\\'");
+        }
+
+        function changeCartQty(productName, change) {
+            const item = cart.find(item => item.name === productName);
+            if (!item) return;
+            item.quantity += change;
+            if (item.quantity <= 0) {
+                cart = cart.filter(cartItem => cartItem.name !== productName);
+            }
+            saveCart();
+            updateCartUI();
+        }
+
+        function removeCartItem(productName) {
+            cart = cart.filter(item => item.name !== productName);
+            saveCart();
+            updateCartUI();
+        }
+
+        function clearCart() {
+            cart = [];
+            saveCart();
+            updateCartUI();
+            showCartToast("Cart cleared");
+        }
+
+        function openCartDrawer(event) {
+            if (event) event.preventDefault();
+            updateCartUI();
+            const overlay = document.getElementById("cartDrawerOverlay");
+            const drawer = document.getElementById("cartDrawer");
+            if (overlay) overlay.classList.add("show");
+            if (drawer) drawer.classList.add("show");
+        }
+
+        function closeCartDrawer() {
+            const overlay = document.getElementById("cartDrawerOverlay");
+            const drawer = document.getElementById("cartDrawer");
+            if (overlay) overlay.classList.remove("show");
+            if (drawer) drawer.classList.remove("show");
+        }
+
+        function goToCheckout() {
+            saveCart();
+            window.location.href = "store.html";
+        }
+
+        document.addEventListener("DOMContentLoaded", updateCartUI);
+
+        function openSearch() {
+            document.getElementById('searchModal').classList.add('show');
+            document.getElementById('searchInput').focus();
+        }
+
+        function closeSearch() {
+            document.getElementById('searchModal').classList.remove('show');
+            document.getElementById('searchInput').value = '';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeSearch();
+                closeAuth();
+                closeSpecsNotepad();
+            }
+        });
+
+        document.getElementById('searchModal').addEventListener('click', function(e) {
+            if (e.target === this) closeSearch();
+        });
+
+        function handleSearch(query) {
+            const resultsBox = document.getElementById('searchResults');
+            query = query.trim().toLowerCase();
+            if (!query) {
+                resultsBox.style.display = 'none';
+                resultsBox.innerHTML = '';
+                return;
+            }
+            const matches = Object.entries(gameData).filter(([key, val]) =>
+                val.title.toLowerCase().includes(query)
+            );
+            if (matches.length === 0) {
+                resultsBox.style.display = 'flex';
+                resultsBox.innerHTML = `<div style="color:#888; font-size:14px; padding:10px 4px;">No results found for "<span style="color:#fff">${query}</span>"</div>`;
+                return;
+            }
+            resultsBox.style.display = 'flex';
+            resultsBox.innerHTML = matches.map(([key, val]) => `
+        <div onclick="selectSearchResult('${key}')" style="
+            display:flex; align-items:center; gap:12px;
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:10px; padding:10px 14px;
+            cursor:pointer; transition:0.2s;
+        " onmouseover="this.style.background='rgba(0,229,255,0.08)'"
+           onmouseout="this.style.background='rgba(255,255,255,0.05)'">
+            <img src="${val.img}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0;">
+            <div>
+                <div style="color:#fff;font-weight:700;font-size:14px;">${val.title}</div>
+                <div style="color:#9a93a8;font-size:12px;">${val.brand} · ${val.category} · ${val.price}</div>
+            </div>
+        </div>
+    `).join('');
+        }
+
+        function selectSearchResult(gameName) {
+            closeSearch();
+            setTimeout(() => {
+                openGameModal(gameName);
+                const modal = new bootstrap.Modal(document.getElementById('gameModal'));
+                modal.show();
+            }, 200);
+        }
+
+        let isSignupMode = false;
+
+        function openAuth(e) {
+            e.preventDefault();
+            document.getElementById('authOverlay').classList.add('show');
+        }
+
+        function closeAuth() {
+            document.getElementById('authOverlay').classList.remove('show');
+        }
+
+        function switchAuthTab(mode) {
+            const loginBtn = document.getElementById('authLoginBtn');
+            const signupBtn = document.getElementById('authSignupBtn');
+            const nameBox = document.getElementById('authNameBox');
+            const submitBtn = document.getElementById('authSubmitBtn');
+            if (mode === 'signup') {
+                isSignupMode = true;
+                signupBtn.classList.add('active');
+                loginBtn.classList.remove('active');
+                nameBox.style.display = 'block';
+                submitBtn.textContent = 'Sign Up';
+            } else {
+                isSignupMode = false;
+                loginBtn.classList.add('active');
+                signupBtn.classList.remove('active');
+                nameBox.style.display = 'none';
+                submitBtn.textContent = 'Sign In';
+            }
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('authName').value.trim();
+            const email = document.getElementById('authEmail').value.trim();
+            const password = document.getElementById('authPassword').value.trim();
+            const isSignup = document.getElementById('authSignupBtn').classList.contains('active');
+
+            clearAuthError();
+
+            if (isSignup) {
+                if (!name) {
+                    showAuthError('Please enter your full name.');
+                    return;
+                }
+                if (!email) {
+                    showAuthError('Please enter your email.');
+                    return;
+                }
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    showAuthError('Invalid email address.');
+                    return;
+                }
+                if (!password) {
+                    showAuthError('Please enter a password.');
+                    return;
+                }
+                if (password.length < 6) {
+                    showAuthError('Password must be at least 6 characters.');
+                    return;
+                }
+
+                const existing = JSON.parse(localStorage.getItem('tg-users') || '{}');
+                if (existing[email]) {
+                    showAuthError('Account already exists. Please login.');
+                    return;
+                }
+
+                existing[email] = {
+                    name,
+                    password
+                };
+                localStorage.setItem('tg-users', JSON.stringify(existing));
+                showAuthError('✅ Account created! Please login now.');
+                switchAuthTab('login');
+
+            } else {
+                if (!email) {
+                    showAuthError('Please enter your email.');
+                    return;
+                }
+                if (!password) {
+                    showAuthError('Please enter your password.');
+                    return;
+                }
+
+                const existing = JSON.parse(localStorage.getItem('tg-users') || '{}');
+                const user = existing[email];
+
+                if (!user) {
+                    showAuthError('No account found. Please sign up first.');
+                    return;
+                }
+                if (user.password !== password) {
+                    showAuthError('Incorrect password.');
+                    return;
+                }
+
+
+                localStorage.setItem('tg-loggedin', JSON.stringify({
+                    email,
+                    name: user.name
+                }));
+                document.getElementById('userGreetName').textContent = 'Hi! ' + user.name;
+                document.getElementById('signInTrigger').style.display = 'none';
+                document.getElementById('userGreet').style.display = 'inline-flex';
+                closeAuth();
+                document.getElementById('authForm').reset();
+                clearAuthError();
+            }
+        }
+
+        function showAuthError(msg) {
+            let err = document.getElementById('authError');
+            if (!err) {
+                err = document.createElement('p');
+                err.id = 'authError';
+                err.style.cssText = 'color:#ff8ec2; font-size:13px; margin-top:10px; text-align:center;';
+                document.getElementById('authForm').prepend(err);
+            }
+            err.textContent = msg;
+        }
+
+        function clearAuthError() {
+            const err = document.getElementById('authError');
+            if (err) err.textContent = '';
+        }
+
+        function logoutUser(e) {
+            e.preventDefault();
+            localStorage.removeItem('tg-loggedin');
+            document.getElementById('signInTrigger').style.display = 'inline';
+            document.getElementById('userGreet').style.display = 'none';
+        }
+
+        document.getElementById('authOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeAuth();
+        });
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            const loggedIn = JSON.parse(localStorage.getItem('tg-loggedin') || 'null');
+            if (loggedIn) {
+                document.getElementById('userGreetName').textContent = 'Hi! ' + loggedIn.name;
+                document.getElementById('signInTrigger').style.display = 'none';
+                document.getElementById('userGreet').style.display = 'inline-flex';
+            }
+
+            const brandButtons = document.querySelectorAll(".brand-btn");
+            brandButtons.forEach(button => {
+                button.addEventListener("click", function() {
+                    const selectedBrand = this.textContent.trim().toUpperCase();
+                    document.querySelectorAll(".card").forEach(card => {
+                        const brandElement = card.querySelector(".brand-tag");
+                        if (!brandElement) return;
+                        const cardBrand = brandElement.textContent.trim().toUpperCase();
+                        if (selectedBrand === "ALL") card.parentElement.style.display = "";
+                        else card.parentElement.style.display = (cardBrand === selectedBrand) ? "" : "none";
+                    });
+                });
+            });
+        });
+
+        function sendContactForm() {
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const phone = document.getElementById('contactPhone').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+
+            let errorMsg = '';
+
+            if (!name) errorMsg = 'Please enter your name.';
+            else if (!email) errorMsg = 'Please enter your email.';
+            else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errorMsg = 'Please enter a valid email.';
+            else if (!phone) errorMsg = 'Please enter your contact number.';
+            else if (!message) errorMsg = 'Please write a message.';
+
+            if (errorMsg) {
+                document.getElementById('contactModalMsg').textContent = errorMsg;
+                new bootstrap.Modal(document.getElementById('contactValidationModal')).show();
+                return;
+            }
+
+            // Success
+            alert('Message Sent!!!');
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactEmail').value = '';
+            document.getElementById('contactPhone').value = '';
+            document.getElementById('contactMessage').value = '';
+        }
+    </script>
+    <!-- Contact Form Validation Modal -->
+    <div class="modal fade" id="contactValidationModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border border-danger" style="background: rgba(8,4,35,.97);">
+                <div class="modal-header border-danger">
+                    <h5 class="modal-title text-danger">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Fields Required
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <i class="bi bi-x-circle-fill text-danger" style="font-size: 3rem;"></i>
+                    <p class="mt-3 mb-0 fs-5 text-white" id="contactModalMsg">All fields are required!</p>
+                    <p class="mt-1" style="color:#aaa;">Please fill in all details before sending.</p>
+                </div>
+                <div class="modal-footer border-danger justify-content-center">
+                    <button type="button" class="btn btn-danger px-4" data-bs-dismiss="modal">Got it</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

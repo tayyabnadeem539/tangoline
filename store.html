@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tangoline | Confirm page</title>
+    <link rel="icon" href="images/tablogo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nerko+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    * {
+        font-family: "Libre Baskerville", serif;
+        font-optical-sizing: auto;
+        font-weight: weight;
+        font-style: normal;
+    }
+    
+    body {
+        min-height: 100vh;
+        background: radial-gradient(circle at top left, rgba(255, 47, 208, 0.24), transparent 30%), radial-gradient(circle at top right, rgba(0, 212, 255, 0.22), transparent 30%), linear-gradient(90deg, #2a0038, #020021, #00233d);
+        color: #fff;
+    }
+    
+    nav {
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        background-color: transparent;
+    }
+    
+    .navbar {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+    
+    .nav-link {
+        white-space: nowrap;
+        color: white;
+        font-weight: 600;
+        transition: 0.5s;
+        padding-top: 4px;
+        padding-bottom: 4px;
+        font-size: 11px;
+    }
+    
+    .navbar img {
+        width: 150px;
+    }
+    
+    .shop {
+        font-size: 60px
+    }
+    
+    .btn1 {
+        border-radius: 30px;
+        background-color: rgb(3, 87, 88);
+        font-weight: 700;
+        border-color: rgb(19, 171, 174);
+    }
+    
+    .logo {
+        font-size: 40px;
+        color: white;
+        font-weight: 700;
+    }
+    
+    .nav-link:hover {
+        color: darkturquoise;
+    }
+    
+    .container {
+        max-width: 1120px;
+        margin: auto;
+        padding: 40px 20px;
+    }
+    
+    .back {
+        color: #bdbdbd;
+        text-decoration: none;
+        font-size: 14px;
+    }
+    
+    .back:hover {
+        color: #00d4ff;
+    }
+    
+    .checkout-label {
+        color: #00d4ff;
+        letter-spacing: 4px;
+        font-size: 12px;
+        margin-top: 30px;
+        font-weight: 800;
+    }
+    
+    .title {
+        font-size: 64px;
+        font-weight: 800;
+        margin: 10px 0 35px;
+    }
+    
+    .steps {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+    }
+    
+    .step {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #aaa;
+        transition: 0.3s;
+    }
+    
+    .step.active-step {
+        color: #fff;
+    }
+    
+    .circle {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, .18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 800;
+        background: rgba(255, 255, 255, 0.04);
+    }
+    
+    .step.active-step .circle {
+        background: linear-gradient(90deg, #ff39d1, #00d4ff);
+        color: #fff;
+        border: none;
+        box-shadow: 0 0 18px rgba(0, 212, 255, 0.35);
+    }
+    
+    .step.done-step .circle {
+        border: 1px solid #00d4ff;
+        color: #00d4ff;
+        background: rgba(0, 212, 255, 0.08);
+    }
+    
+    .line {
+        width: 70px;
+        height: 1px;
+        background: rgba(255, 255, 255, .15);
+    }
+    
+    .content {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 30px;
+        align-items: start;
+    }
+    
+    .card-box {
+        background: rgba(8, 4, 35, .82);
+        border: 1px solid rgba(255, 255, 255, .09);
+        border-radius: 22px;
+        padding: 25px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+    }
+    
+    .card-box h2 {
+        margin-bottom: 20px;
+        font-size: 24px;
+        font-weight: 800;
+    }
+    
+    .checkout-step-panel {
+        display: none;
+    }
+    
+    .checkout-step-panel.active {
+        display: block;
+    }
+    
+    .checkout-cart-item {
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 16px;
+        padding: 14px;
+        margin-bottom: 12px;
+    }
+    
+    .checkout-cart-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+    }
+    
+    .checkout-cart-title {
+        color: #fff;
+        font-weight: 800;
+        font-size: 16px;
+    }
+    
+    .checkout-cart-price {
+        color: #aaa;
+        font-size: 13px;
+        margin-top: 4px;
+    }
+    
+    .checkout-cart-controls {
+        margin-top: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .checkout-qty {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    
+    .checkout-qty button {
+        width: 32px;
+        height: 32px;
+        border: none;
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        cursor: pointer;
+    }
+    
+    .checkout-qty span {
+        width: 38px;
+        text-align: center;
+        font-weight: 800;
+    }
+    
+    .checkout-remove {
+        background: none;
+        border: none;
+        color: #ff5aa5;
+        cursor: pointer;
+    }
+    
+    .checkout-line-total {
+        color: #00d4ff;
+        font-weight: 900;
+    }
+    
+    .empty-checkout {
+        color: #aaa;
+        padding: 20px 0;
+    }
+    
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+    
+    .form-group {
+        margin-bottom: 16px;
+    }
+    
+    .form-group.full {
+        grid-column: 1 / -1;
+    }
+    
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 13px;
+        color: #ddd;
+        font-weight: 700;
+    }
+    
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, .12);
+        background: rgba(5, 1, 29, 0.7);
+        color: #fff;
+        outline: none;
+    }
+    
+    textarea {
+        min-height: 105px;
+        resize: vertical;
+    }
+    
+    input:focus,
+    select:focus,
+    textarea:focus {
+        border-color: #00d4ff;
+        box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.12);
+    }
+    
+    select option {
+        background: #05011d;
+    }
+    
+    .payment-methods {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+    
+    .payment-method {
+        border: 1px solid rgba(255, 255, 255, .12);
+        background: rgba(255, 255, 255, 0.045);
+        border-radius: 16px;
+        padding: 14px;
+        cursor: pointer;
+        text-align: center;
+        transition: 0.25s;
+    }
+    
+    .payment-method.active {
+        border-color: #00d4ff;
+        background: rgba(0, 212, 255, 0.12);
+        box-shadow: 0 0 18px rgba(0, 212, 255, 0.18);
+    }
+    
+    .payment-method strong {
+        display: block;
+        font-size: 14px;
+        margin-top: 6px;
+    }
+    
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin: 18px 0;
+        color: #cfcfcf;
+    }
+    
+    .summary-row strong,
+    .summary-row span:last-child {
+        color: #fff;
+    }
+    
+    .total {
+        border-top: 1px solid rgba(255, 255, 255, .1);
+        padding-top: 15px;
+        margin-top: 15px;
+    }
+    
+    .total span:last-child {
+        font-size: 34px;
+        font-weight: 800;
+        background: linear-gradient(90deg, #ff39d1, #00d4ff);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 24px;
+        flex-wrap: wrap;
+    }
+    
+    .primary-btn,
+    .secondary-btn,
+    .danger-btn {
+        border: none;
+        border-radius: 13px;
+        padding: 14px 24px;
+        cursor: pointer;
+        font-weight: 800;
+    }
+    
+    .primary-btn {
+        background: linear-gradient(90deg, #ff2fd0, #00d4ff);
+        color: #fff;
+    }
+    
+    .secondary-btn {
+        background: #05011d;
+        border: 1px solid rgba(255, 255, 255, .13);
+        color: #fff;
+    }
+    
+    .danger-btn {
+        background: rgba(255, 90, 165, 0.12);
+        border: 1px solid rgba(255, 90, 165, 0.35);
+        color: #ff8ec2;
+    }
+    
+    .side-actions button {
+        width: 100%;
+        margin-top: 12px;
+    }
+    
+    .confirmation-box {
+        text-align: center;
+        padding: 25px 10px;
+    }
+    
+    .success-icon {
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        margin: 0 auto 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(90deg, #ff2fd0, #00d4ff);
+        font-size: 36px;
+        font-weight: 900;
+    }
+    
+    .confirmation-box h2 {
+        font-size: 34px;
+        margin-bottom: 12px;
+    }
+    
+    .confirmation-box p {
+        color: #aaa;
+    }
+    
+    .confirmation-details {
+        margin-top: 24px;
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 18px;
+        padding: 18px;
+        text-align: left;
+    }
+    
+    .confirmation-details p {
+        margin: 8px 0;
+        color: #ddd;
+    }
+    
+    .library-note {
+        font-size: 15px;
+        color: #aaa;
+        margin-top: 12px;
+    }
+    
+    .error-text {
+        color: #ff8ec2;
+        font-size: 14px;
+        margin-top: 12px;
+        display: none;
+    }
+    
+    @media(max-width: 900px) {
+        .content {
+            grid-template-columns: 1fr;
+        }
+        .title {
+            font-size: 42px;
+        }
+        .form-grid,
+        .payment-methods {
+            grid-template-columns: 1fr;
+        }
+        .steps {
+            align-items: flex-start;
+        }
+        .line {
+            width: 35px;
+        }
+    }
+    
+    @media(max-width: 520px) {
+        .title {
+            font-size: 34px;
+        }
+        .container {
+            padding: 28px 14px;
+        }
+        .card-box {
+            padding: 18px;
+        }
+        .hero h1 {
+            font-size: 15px;
+        }
+    }
+</style>
+
+
+<body>
+    <!-- <div id="cartToast" class="cart-toast">
+        <span class="toast-icon">✓</span>
+        <span id="toastMessage" class="toast-text">Item added to cart</span>
+    </div> -->
+
+    <nav class="navbar navbar-expand-lg ">
+        <div class="container">
+            <a class="navbar-brand logo gradient-text" href="#"><img src="images/logo.png" width="180px" alt=""></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" aria-current="page" href="#">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" aria-current="page" href="#game">GAMES</a></li>
+                    <li class="nav-item"><a class="nav-link" aria-current="page" href="#game">CONSOLES</a></li>
+                    <li class="nav-item"><a class="nav-link" aria-current="page" href="#brand">BRANDS</a></li>
+                    <li class="nav-item"><a class="nav-link" aria-current="page" href="#compare">COMPARE</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#location">STORE LOCATOR</a></li>
+                    <li class="nav-item"><a class="nav-link" aria-current="page" href="#location">CONTACT US</a></li>
+                </ul>
+                <i class="fa-solid fa-magnifying-glass text-white fs-4 search" style="cursor: pointer;" onclick="openSearch()"></i>
+                <a href="#" onclick="openCartDrawer(event)">
+                    <span style="position: relative; display: inline-block;">
+        <i class="fa-solid fa-cart-shopping text-white fs-5 ms-3"></i>
+        <span class="cart-badge">0</span>
+                    </span>
+                </a>
+                <div class="sign ms-lg-4">
+                    <a href="#" id="signInTrigger" class="text-decoration-none text-white" onclick="openAuth(event)">
+                        <i class="fa-solid fa-user"></i> sign in
+                    </a>
+                    <span id="userGreet" class="text-white user-greet" style="display:none;">
+                        <i class="fa-solid fa-user"></i>
+                        <span id="userGreetName">Hi! User</span>
+                    <a href="#" class="text-white logout-link" onclick="logoutUser(event)">Logout</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <a href="#" class="back" onclick="continuePayment()">← Back to store</a>
+        <div class="checkout-label">CHECKOUT</div>
+        <h1 class="title">Purchase & Downloads</h1>
+        <div class="steps">
+            <div class="step active-step" id="stepIndicator1">
+                <div class="circle">1</div>
+                <span>Cart</span>
+            </div>
+            <div class="line"></div>
+            <div class="step" id="stepIndicator2">
+                <div class="circle">2</div>
+                <span>Details</span>
+            </div>
+            <div class="line"></div>
+            <div class="step" id="stepIndicator3">
+                <div class="circle">3</div>
+                <span>Payment</span>
+            </div>
+            <div class="line"></div>
+            <div class="step" id="stepIndicator4">
+                <div class="circle">4</div>
+                <span>Confirmation</span>
+            </div>
+        </div>
+        <div class="content">
+            <div class="card-box text-white">
+
+                <div class="checkout-step-panel active" id="panelCart">
+                    <h2>Your Cart</h2>
+                    <div id="checkoutCartItems"></div>
+                    <p class="error-text" id="cartError">Your cart is empty. Add products before continuing.</p>
+                    <div class="actions">
+                        <button class="secondary-btn" onclick="continuePayment()">Shop Products</button>
+                        <button class="primary-btn" onclick="goToDetails()">Continue to Details</button>
+                    </div>
+                </div>
+
+                <div class="checkout-step-panel" id="panelDetails">
+                    <h2>Customer Details</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="customerName" placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Number</label>
+                            <input type="tel" id="customerPhone" placeholder="+92 300 0000000">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="customerEmail" placeholder="you@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" id="customerCity" placeholder="Karachi">
+                        </div>
+                        <div class="form-group full">
+                            <label>Delivery Address</label>
+                            <textarea id="customerAddress" placeholder="House number, street, area, city"></textarea>
+                        </div>
+                    </div>
+                    <p class="error-text" id="detailsError">Please fill name, phone, email, and address.</p>
+                    <div class="actions">
+                        <button class="secondary-btn" onclick="showStep(1)">Back to Cart</button>
+                        <button class="primary-btn" onclick="goToPayment()">Continue to Payment</button>
+                    </div>
+                </div>
+
+                <div class="checkout-step-panel" id="panelPayment">
+                    <h2>Payment Method</h2>
+                    <div class="payment-methods">
+                        <div class="payment-method active" onclick="selectPaymentMethod('Card', this)">
+                            💳
+                            <strong>Card</strong>
+                        </div>
+                        <div class="payment-method" onclick="selectPaymentMethod('Cash on Delivery', this)">
+                            📦
+                            <strong>Cash on Delivery</strong>
+                        </div>
+                        <div class="payment-method" onclick="selectPaymentMethod('Bank Transfer', this)">
+                            🏦
+                            <strong>Bank Transfer</strong>
+                        </div>
+                    </div>
+                    <div id="cardPaymentFields">
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label>Card Holder Name</label>
+                                <input type="text" id="cardName" placeholder="Name on card">
+                            </div>
+                            <div class="form-group full">
+                                <label>Card Number</label>
+                                <input type="text" id="cardNumber" maxlength="19" placeholder="1234 5678 9012 3456" oninput="formatCardNumber(this)">
+                            </div>
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" id="cardExpiry" maxlength="5" placeholder="MM/YY" oninput="formatExpiry(this)">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="password" id="cardCvv" maxlength="4" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+                    <p class="error-text" id="paymentError">Please complete the card payment details.</p>
+                    <div class="actions">
+                        <button class="secondary-btn" onclick="showStep(2)">Back to Details</button>
+                        <button class="primary-btn" onclick="placeOrder()">Place Order</button>
+                    </div>
+                </div>
+
+                <div class="checkout-step-panel" id="panelConfirmation">
+                    <div class="confirmation-box">
+                        <div class="success-icon">✓</div>
+                        <h2>Order Confirmed</h2>
+                        <p>Your Tangoline order has been placed successfully.</p>
+                        <div class="confirmation-details" id="confirmationDetails"></div>
+                        <div class="actions">
+                            <button class="primary-btn" onclick="downloadLicenseDocument()">Download License File</button>
+                            <button class="secondary-btn" onclick="finishOrder()">Back to Store</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-box text-white">
+                <h2>Order Summary</h2>
+                <div class="summary-row">
+                    <span>Items</span>
+                    <span id="summaryItems">0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="summarySubtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (8%)</span>
+                    <span id="summaryTax">$0.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="summaryTotal">$0.00</span>
+                </div>
+                <div class="side-actions">
+                    <button class="secondary-btn" onclick="continuePayment()">Back to Store</button>
+                    <button class="danger-btn" onclick="clearCheckoutCart()">Clear Cart</button>
+                </div>
+            </div>
+            <div class="card-box text-white">
+                <h2>Your Library</h2>
+                <p class="library-note">Purchased downloads will appear here after checkout.</p>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script>
+        const CART_STORAGE_KEY = "tangoline-cart";
+        const ORDER_STORAGE_KEY = "tangoline-last-order";
+        let cart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY)) || [];
+        let currentStep = 1;
+        let selectedPaymentMethod = "Card";
+        let lastConfirmedOrder = null;
+
+        function saveCart() {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        }
+
+        function money(value) {
+            return "$" + Number(value || 0).toFixed(2);
+        }
+
+        function getCartCount() {
+            return cart.reduce((total, item) => total + item.quantity, 0);
+        }
+
+        function getSubtotal() {
+            return cart.reduce((total, item) => total + item.price * item.quantity, 0);
+        }
+
+        function getTax() {
+            return getSubtotal() * 0.08;
+        }
+
+        function getTotal() {
+            return getSubtotal() + getTax();
+        }
+
+        function renderCheckoutCart() {
+            const itemsContainer = document.getElementById("checkoutCartItems");
+            const summaryItems = document.getElementById("summaryItems");
+            const summarySubtotal = document.getElementById("summarySubtotal");
+            const summaryTax = document.getElementById("summaryTax");
+            const summaryTotal = document.getElementById("summaryTotal");
+            const count = getCartCount();
+            const subtotal = getSubtotal();
+            const tax = getTax();
+            const total = getTotal();
+            summaryItems.textContent = count;
+            summarySubtotal.textContent = money(subtotal);
+            summaryTax.textContent = money(tax);
+            summaryTotal.textContent = money(total);
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `
+                    <div class="empty-checkout">
+                        Your cart is empty. Go back to the store and add products.
+                    </div>
+                `;
+                return;
+            }
+            itemsContainer.innerHTML = cart.map(item => `
+                <div class="checkout-cart-item">
+                    <div class="checkout-cart-top">
+                        <div>
+                            <div class="checkout-cart-title">${item.name}</div>
+                            <div class="checkout-cart-price">${money(item.price)} each</div>
+                        </div>
+                        <button class="checkout-remove" onclick="removeCheckoutItem('${escapeCartName(item.name)}')">Remove</button>
+                    </div>
+                    <div class="checkout-cart-controls">
+                        <div class="checkout-qty">
+                            <button onclick="changeCheckoutQty('${escapeCartName(item.name)}', -1)">−</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="changeCheckoutQty('${escapeCartName(item.name)}', 1)">+</button>
+                        </div>
+                        <div class="checkout-line-total">${money(item.price * item.quantity)}</div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function escapeCartName(name) {
+            return String(name).replace(/'/g, "\\'");
+        }
+
+        function changeCheckoutQty(productName, change) {
+            const item = cart.find(item => item.name === productName);
+            if (!item) return;
+            item.quantity += change;
+            if (item.quantity <= 0) {
+                cart = cart.filter(cartItem => cartItem.name !== productName);
+            }
+            saveCart();
+            renderCheckoutCart();
+            if (cart.length === 0) {
+                showStep(1);
+            }
+        }
+
+        function removeCheckoutItem(productName) {
+            cart = cart.filter(item => item.name !== productName);
+            saveCart();
+            renderCheckoutCart();
+            if (cart.length === 0) {
+                showStep(1);
+            }
+        }
+
+        function clearCheckoutCart() {
+            cart = [];
+            saveCart();
+            renderCheckoutCart();
+            showStep(1);
+        }
+
+        function showStep(step) {
+            currentStep = step;
+            document.querySelectorAll(".checkout-step-panel").forEach(panel => {
+                panel.classList.remove("active");
+            });
+            document.getElementById("panelCart").classList.toggle("active", step === 1);
+            document.getElementById("panelDetails").classList.toggle("active", step === 2);
+            document.getElementById("panelPayment").classList.toggle("active", step === 3);
+            document.getElementById("panelConfirmation").classList.toggle("active", step === 4);
+            for (let i = 1; i <= 4; i++) {
+                const indicator = document.getElementById("stepIndicator" + i);
+                indicator.classList.remove("active-step", "done-step");
+                if (i === step) {
+                    indicator.classList.add("active-step");
+                } else if (i < step) {
+                    indicator.classList.add("done-step");
+                }
+            }
+            document.getElementById("cartError").style.display = "none";
+            document.getElementById("detailsError").style.display = "none";
+            document.getElementById("paymentError").style.display = "none";
+        }
+
+        function goToDetails() {
+            if (cart.length === 0) {
+                document.getElementById("cartError").style.display = "block";
+                return;
+            }
+            showStep(2);
+        }
+
+        function goToPayment() {
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const email = document.getElementById('customerEmail').value.trim();
+            const city = document.getElementById('customerCity').value.trim();
+            const address = document.getElementById('customerAddress').value.trim();
+
+            if (!name || !phone || !email || !city || !address) {
+                const modal = new bootstrap.Modal(document.getElementById('validationModal'));
+                modal.show();
+                return;
+            }
+
+            showStep(3);
+        }
+
+        function selectPaymentMethod(method, element) {
+            selectedPaymentMethod = method;
+            document.querySelectorAll(".payment-method").forEach(item => {
+                item.classList.remove("active");
+            });
+            element.classList.add("active");
+            const cardFields = document.getElementById("cardPaymentFields");
+            if (method === "Card") {
+                cardFields.style.display = "block";
+            } else {
+                cardFields.style.display = "none";
+            }
+        }
+
+        function formatCardNumber(input) {
+            let value = input.value.replace(/\D/g, "");
+            value = value.substring(0, 16);
+            input.value = value.replace(/(.{4})/g, "$1 ").trim();
+        }
+
+        function formatExpiry(input) {
+            let value = input.value.replace(/\D/g, "");
+            value = value.substring(0, 4);
+            if (value.length >= 3) {
+                value = value.substring(0, 2) + "/" + value.substring(2);
+            }
+            input.value = value;
+        }
+
+        function placeOrder() {
+            if (selectedPaymentMethod === "Card") {
+                const cardName = document.getElementById("cardName").value.trim();
+                const cardNumber = document.getElementById("cardNumber").value.replace(/\s/g, "");
+                const cardExpiry = document.getElementById("cardExpiry").value.trim();
+                const cardCvv = document.getElementById("cardCvv").value.trim();
+                if (!cardName || cardNumber.length < 16 || cardExpiry.length < 5 || cardCvv.length < 3) {
+                    document.getElementById("paymentError").style.display = "block";
+                    return;
+                }
+            }
+            const order = {
+                id: "TG-" + Date.now().toString().slice(-6),
+                customer: {
+                    name: document.getElementById("customerName").value.trim(),
+                    phone: document.getElementById("customerPhone").value.trim(),
+                    email: document.getElementById("customerEmail").value.trim(),
+                    city: document.getElementById("customerCity").value.trim(),
+                    address: document.getElementById("customerAddress").value.trim()
+                },
+                paymentMethod: selectedPaymentMethod,
+                items: cart,
+                subtotal: getSubtotal(),
+                tax: getTax(),
+                total: getTotal(),
+                createdAt: new Date().toLocaleString()
+            };
+            localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(order));
+            lastConfirmedOrder = order;
+            renderConfirmation(order);
+            cart = [];
+            saveCart();
+            renderCheckoutCart();
+            showStep(4);
+        }
+
+        function renderConfirmation(order) {
+            const itemsHtml = order.items.map(item => `
+                <p><strong>${item.name}</strong> × ${item.quantity} — ${money(item.price * item.quantity)}</p>
+            `).join("");
+            document.getElementById("confirmationDetails").innerHTML = `
+                <p><strong>Order ID:</strong> ${order.id}</p>
+                <p><strong>Name:</strong> ${order.customer.name}</p>
+                <p><strong>Phone:</strong> ${order.customer.phone}</p>
+                <p><strong>Email:</strong> ${order.customer.email}</p>
+                <p><strong>Address:</strong> ${order.customer.address}</p>
+                <p><strong>Payment:</strong> ${order.paymentMethod}</p>
+                <hr style="border-color: rgba(255,255,255,0.12);">
+                ${itemsHtml}
+                <hr style="border-color: rgba(255,255,255,0.12);">
+                <p><strong>Total Paid:</strong> ${money(order.total)}</p>
+            `;
+        }
+
+        function createLicenseKey(productName) {
+            const cleanName = productName
+                .toUpperCase()
+                .replace(/[^A-Z0-9]+/g, "-")
+                .replace(/^-|-$/g, "");
+            const randomPart = Math.random().toString(36).substring(2, 10).toUpperCase();
+            return `TG-${cleanName}-${randomPart}`;
+        }
+
+        function createDownloadSlug(productName) {
+            return productName
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-|-$/g, "");
+        }
+
+        function downloadLicenseDocument() {
+            const order = lastConfirmedOrder || JSON.parse(localStorage.getItem(ORDER_STORAGE_KEY));
+            if (!order || !order.items || order.items.length === 0) {
+                alert("No confirmed order found.");
+                return;
+            }
+            let documentText = "";
+            documentText += "========================================\n";
+            documentText += "TANGOLINE DIGITAL LICENSE DOCUMENT\n";
+            documentText += "========================================\n\n";
+            documentText += `Order ID: ${order.id}\n`;
+            documentText += `Customer: ${order.customer.name}\n`;
+            documentText += `Email: ${order.customer.email}\n`;
+            documentText += `Phone: ${order.customer.phone}\n`;
+            documentText += `Payment Method: ${order.paymentMethod}\n`;
+            documentText += `Order Date: ${order.createdAt}\n`;
+            documentText += `Total Paid: ${money(order.total)}\n\n`;
+            documentText += "----------------------------------------\n";
+            documentText += "YOUR GAME LICENSES\n";
+            documentText += "----------------------------------------\n\n";
+            order.items.forEach(item => {
+                for (let i = 1; i <= item.quantity; i++) {
+                    const licenseKey = createLicenseKey(item.name);
+                    const downloadSlug = createDownloadSlug(item.name);
+                    documentText += `Tangoline License Key for ${item.name}\n`;
+                    documentText += `Key: ${licenseKey}\n`;
+                    documentText += `Download: https://downloads.tangoline.com/${downloadSlug}.zip\n`;
+                    documentText += `Price: ${money(item.price)}\n\n`;
+                }
+            });
+            documentText += "----------------------------------------\n";
+            documentText += "IMPORTANT\n";
+            documentText += "----------------------------------------\n";
+            documentText += "Keep this license file safe. Your license keys are required to activate your digital games.\n";
+            documentText += "For support, contact tangoline@gmail.com\n\n";
+            documentText += "Thank you for shopping with Tangoline Inc.\n";
+            const blob = new Blob([documentText], {
+                type: "text/plain"
+            });
+            const url = URL.createObjectURL(blob);
+            const downloadLink = document.createElement("a");
+            downloadLink.href = url;
+            downloadLink.download = `Tangoline-License-${order.id}.txt`;
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+            URL.revokeObjectURL(url);
+        }
+
+        function finishOrder() {
+            window.location.href = "index.html";
+        }
+
+        function continuePayment() {
+            window.location.href = "index.html";
+        }
+        document.addEventListener("DOMContentLoaded", function() {
+            renderCheckoutCart();
+            showStep(1);
+        });
+    </script>
+
+    <div class="modal fade" id="validationModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-white border border-danger">
+                <div class="modal-header border-danger">
+                    <h5 class="modal-title text-danger">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Fields Required
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <i class="bi bi-x-circle-fill text-danger" style="font-size: 3rem;"></i>
+                    <p class="mt-3 mb-0 fs-5">All fields are required!</p>
+                    <p class="text-secondary mt-1">Please fill in all the details to continue.</p>
+                </div>
+                <div class="modal-footer border-danger justify-content-center">
+                    <button type="button" class="btn btn-danger px-4" data-bs-dismiss="modal">Got it</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
